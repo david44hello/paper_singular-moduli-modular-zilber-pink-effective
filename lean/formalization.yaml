@@ -1,0 +1,261 @@
+version: v0.4
+project:
+  name: >-
+    Algebraic Period Charts, Level-3 Segre Projective Model, Degree-6 j-Pullback, and Cramér
+    Complexity Bounds for Modular Zilber-Pink
+  description: >-
+    A 100% unconditional Lean 4.35.0 formalization of twenty-three theorems across eleven zero-sorry
+    proof modules (lean/ModularZP.lean, 9 submodules under lean/ModularZP/, and
+    lean/RegistrySolution.lean; 13 .lean files total) from "Effective Singular Moduli Equations and
+    Modular Zilber-Pink Hold in Every Dimension" (Dave Goel, v1.02, 19 pp.). The standalone
+    Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 103 lines, 8 deliberate
+    statement-side sorry placeholders) compares eight 100% unconditional algebraic theorems with
+    exact definition matching strictly on Lean's three standard axioms (propext, Classical.choice,
+    Quot.sound): (1) Lemma 3.1(2) connected component and unique upper-half-plane chart of the real
+    determinant quadric (sheet_chart); (2) Lemma 3.1(3) holomorphic frame eigenvalue, Killing norm
+    16 y^2, and SL_2(R) Mobius covariance (frame_identities); (3)-(4) Lemma 3.2(5) exact all-n
+    cusp-quadratic factorization and open affine Segre chart characterizing the quadratic equations
+    in arbitrary dimension (cusp_factor, segre_open_chart); (5) Lemma 3.3(1) homogeneous degree-6
+    j-quotient on every scaled point of the open conic (quotient_on_conic); (6)-(7) Lemma 4.1
+    Cramér primitive-denominator divisibility, squared Hadamard bound N^2 <= 27 w^6 for graph
+    columns, and integral CM period-line discriminant bound |4(a^2+bc)| <= 4 w^2 with lattice
+    endomorphism (graph_complexity, cm_period_line); and (8) Lemma 4.2 unique maximal cusp-exponent
+    representative diag(N, 1) (cusp_exponent). Fifteen supporting unconditional theorems in
+    lean/ModularZP/ establish the one-block Killing trace and cubic period locus, modulo-3 adjoint
+    kernel and residue count, and arbitrary-dimension degree-6n*d cleared-polynomial pullback
+    equations (killing_trace, ad_cubic, period_locus_eq_sheet, period_domain_eq_upper,
+    adjoint_kernel_three, integral_adjoint_level, adjoint_residue_count, numerator_homogeneous,
+    denominator_homogeneous, segre_quotients, segre_cleared_zero, cleared_homogeneous,
+    cleared_degree, cleared_evaluation, cleared_zero_iff). Global Theorems 1.1-1.3 (which are
+    conditional in the paper on Theorem 2.1), Lemma 2.2 general reductivity, n-block Lie-group and
+    frame classifications, analytic modular-form and j-function identifications, Goursat
+    classification, and meromorphic Hecke independence are NOT formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11G18
+  - 11F03
+  - 11G15
+  - 11J99
+  - 14G35
+sources:
+- title: "Effective Singular Moduli Equations and Modular Zilber-Pink Hold in Every Dimension"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25076896
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25076896
+  relationship: formalizes
+- title: "Linear Equations in Singular Moduli"
+  authors:
+  - Yuri Bilu
+  - Lars Kühne
+  id: 10.1093/imrn/rny216
+  type: paper
+  location: https://doi.org/10.1093/imrn/rny216
+  relationship: background
+- title: "Rational products of singular moduli"
+  authors:
+  - Yuri Bilu
+  - Florian Luca
+  - Amalia Pizarro-Madariaga
+  id: 10.1016/j.jnt.2015.07.004
+  type: paper
+  location: https://doi.org/10.1016/j.jnt.2015.07.004
+  relationship: background
+- title: "Some effective estimates for André-Oort in Y(1)^n"
+  authors:
+  - Gal Binyamini
+  - Emmanuel Kowalski
+  id: 10.1515/crelle-2019-0028
+  type: paper
+  location: https://doi.org/10.1515/crelle-2019-0028
+  relationship: background
+- title: "A Cubic Counterpart of Jacobi's Identity and the AGM"
+  authors:
+  - Jonathan M. Borwein
+  - Peter B. Borwein
+  id: 10.1090/s0002-9947-1991-1010408-0
+  type: paper
+  location: https://doi.org/10.1090/s0002-9947-1991-1010408-0
+  relationship: background
+- title: "Some unlikely intersections beyond André-Oort"
+  authors:
+  - Philipp Habegger
+  - Jonathan Pila
+  id: 10.1112/s0010437x11005604
+  type: paper
+  location: https://doi.org/10.1112/s0010437x11005604
+  relationship: background
+- title: "An effective result of André-Oort type"
+  authors:
+  - Lars Kühne
+  id: 10.4007/annals.2012.176.1.13
+  type: paper
+  location: https://doi.org/10.4007/annals.2012.176.1.13
+  relationship: background
+- title: "O-minimality and the André-Oort conjecture for C^n"
+  authors:
+  - Jonathan Pila
+  id: 10.4007/annals.2011.173.3.11
+  type: paper
+  location: https://doi.org/10.4007/annals.2011.173.3.11
+  relationship: background
+- title: "Modular Zilber-Pink for geometrically generic varieties"
+  authors:
+  - Vahagn Aslanyan
+  - Sebastian Eterović
+  - Guy Fowler
+  id: arXiv:2509.03160
+  type: paper
+  location: https://arxiv.org/abs/2509.03160
+  relationship: background
+- title: "A uniform effective André-Oort result"
+  authors:
+  - Guy Fowler
+  id: arXiv:2609.18934
+  type: paper
+  location: https://arxiv.org/abs/2609.18934
+  relationship: background
+- title: "An effective André-Oort theorem for Shimura varieties"
+  authors:
+  - Madhav Jaswal
+  id: 10.5281/zenodo.24136437
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24136437
+  relationship: background
+status:
+  completeness: partial
+  scope: >-
+    Compares eight 100% unconditional algebraic theorems in lean/RegistryChallenge.lean (103 lines,
+    8 deliberate statement-side sorry placeholders) and lean/RegistrySolution.lean spanning Lemma
+    3.1(2)-(3) (sheet_chart, frame_identities), Lemma 3.2(5) (cusp_factor, segre_open_chart),
+    Lemma 3.3(1) (quotient_on_conic), Lemma 4.1 (graph_complexity, cm_period_line), and Lemma 4.2
+    (cusp_exponent), supported by 15 additional unconditional theorems across 9 submodules under
+    lean/ModularZP/ plus root lean/ModularZP.lean and lean/RegistrySolution.lean (11 zero-sorry
+    proof modules across 13 .lean files, 23 public theorems total; zero external hypotheses, zero
+    errors, zero sorry in proof modules, zero custom Lean axioms, zero native_decide). Does NOT
+    formalize global Theorems 1.1-1.3 (conditional in the paper on Theorem 2.1), Lemma 2.2 general
+    reductivity, n-block Lie-group and frame classifications, analytic modular-form / j-function
+    identifications, Goursat graph-block classification, endomorphism-order discriminant
+    divisibility, or meromorphic Hecke independence.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, an OpenAI Codex prover session authored the Lean 4.35.0 proof
+      library (lean/ModularZP/) and standalone challenge and solution statements; a Google Gemini
+      coordinating session integrated the pure Apache-2.0 unconditional release branch, claim map,
+      audit scripts, and metadata; and an independent verifier session (separate run, zero code
+      authored) audits statements against the frozen v1.02 manuscript and independently verifies
+      the cold build, kernel axiom reports, kernel replay, and comparator checks.
+fidelity:
+  divergences: >-
+    (1) Partial and strictly unconditional scope: this release branch formalizes only the 23
+    unconditional algebraic period-chart, level-3 Segre, degree-6 pullback, and Cramér/cusp-exponent
+    results in Lemmas 3.1-3.3 and 4.1-4.2. Global Theorems 1.1-1.3 (which depend in the paper on
+    Theorem 2.1), Lemma 2.2 general reductivity, n-block Lie-group classifications, analytic
+    modular-form and j-function identifications, Goursat classification, and meromorphic Hecke
+    independence are NOT formalized in Lean.
+    (2) Single-block period formulation: sheet_chart, frame_identities, and supporting Lemma 3.1
+    theorems treat one real sl_2 block explicitly; multi-block assembly and classical geometric
+    subvariety-dimension dictionaries sit outside this formalization.
+    (3) Purely algebraic Segre and Cramér dictionary: segre_open_chart, quotient_on_conic,
+    cleared_zero_iff, graph_complexity, cm_period_line, and cusp_exponent formalize the exact
+    algebraic equations, denominators, divisibilities, and bounds directly over Z, Q, R, and C
+    without analytic q-expansion or Petersson-norm infrastructure.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    Statement audit of all 8 Comparator targets completed against the frozen v1.02 manuscript;
+    pending independent cold verification receipts (cold build, PrintAxioms, kernel replay, and
+    sandboxed lake comparator).
+alignment:
+  namespace: ModularZP
+  statements:
+  - source: >-
+      Lemma 3.1(2), equation (3.2) (real determinant quadric component and chart): the connected
+      component of the base point J_0 in the determinant quadric is the upper sheet v_2 > 0, with a
+      unique upper-half-plane chart (x, y) (y > 0).
+    lean: ModularZP.sheet_chart
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in ModularZP.Period and RegistrySolution.
+  - source: >-
+      Lemma 3.1(3), equations (3.3)-(3.4) (holomorphic frame identities): in one sl_2 block,
+      [J(z), B_hol(z)] = i B_hol(z), Hermitian Killing norm 4 tr(B_hol(conj z) B_hol(z)) = 16 y^2,
+      and SL_2(R) acts by the squared Mobius denominator factor.
+    lean: ModularZP.frame_identities
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in ModularZP.Frame and RegistrySolution.
+  - source: >-
+      Lemma 3.2(5), equations (3.14)-(3.15) (signed cusp-quadratic factorization): on every scaled
+      decomposable complex tensor s * prod v_i(a_i), cuspQuad evaluates to s^2 * prod (v_i(0)*v_i(1)
+      - v_i(2)^2).
+    lean: ModularZP.cusp_factor
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem in arbitrary dimension n; proved in ModularZP.Segre and
+      RegistrySolution.
+  - source: >-
+      Lemma 3.2(5) (exact all-n open affine Segre chart): a complex tensor X satisfies the Segre
+      quadrics with cuspQuad X != 0 iff X(a) = s * prod t_i^(2 - a_i) for s != 0 and t_i^3 != 1.
+    lean: ModularZP.segre_open_chart
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem in arbitrary dimension n; proved in ModularZP.Segre and
+      RegistrySolution.
+  - source: >-
+      Lemma 3.3(1), equation (3.17) (homogeneous degree-6 j-quotient on the open conic): whenever
+      x*z = y^2 and (x*y - z^2)^3 != 0, z != 0, (y/z)^3 != 1, and numerator / denominator equals
+      27 (y/z)^3 ((y/z)^3 + 8)^3 / ((y/z)^3 - 1)^3.
+    lean: ModularZP.quotient_on_conic
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in ModularZP.Quotient and RegistrySolution.
+  - source: >-
+      Lemma 4.1, isogeny case (Cramér primitive denominator and Hadamard complexity bound): for a
+      primitive positive-determinant matrix (p, q; r, s) and integral graph columns bounded by w,
+      N = ps - qr is the exact denominator of Ad(g), divides U.det, and satisfies N^2 <= 27 w^6.
+    lean: ModularZP.graph_complexity
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in ModularZP.Graph and RegistrySolution.
+  - source: >-
+      Lemma 4.1, CM case (integral period-line discriminant bound and lattice endomorphism): a
+      scalar multiple of an integral period line (a, b, c) with |b|, |c| <= w satisfies c != 0,
+      c z^2 - 2 a z - b = 0, negative discriminant with |4(a^2+bc)| <= 4 w^2, and c z in End(Z z + Z).
+    lean: ModularZP.cm_period_line
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in ModularZP.CM and RegistrySolution.
+  - source: >-
+      Lemma 4.2 (unique maximal cusp exponent): among normalized upper-triangular representatives
+      with A, D > 0, B < D, A*D <= N, A/D <= N with equality iff A = N, B = 0, D = 1.
+    lean: ModularZP.cusp_exponent
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional pure-Mathlib theorem; proved in ModularZP.Quotient and RegistrySolution.
