@@ -1,0 +1,1000 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hmargin=1in,vmargin=0.90in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,patterns,patterns.meta,shapes.geometric,calc}
+\usepackage{fvextra}
+\usepackage{newunicodechar}
+\newunicodechar{ℕ}{\ensuremath{\mathbb N}}
+\newunicodechar{ℚ}{\ensuremath{\mathbb Q}}
+\newunicodechar{ℝ}{\ensuremath{\mathbb R}}
+\newunicodechar{ℤ}{\ensuremath{\mathbb Z}}
+\newunicodechar{ℂ}{\ensuremath{\mathbb C}}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{∨}{\ensuremath{\vee}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≠}{\ensuremath{\ne}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{∉}{\ensuremath{\notin}}
+\newunicodechar{∑}{\ensuremath{\sum}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{⊂}{\ensuremath{\subset}}
+\newunicodechar{∣}{\ensuremath{\mid}}
+\newunicodechar{⊓}{\ensuremath{\sqcap}}
+\newunicodechar{ᴴ}{\ensuremath{^{\dagger}}}
+\newunicodechar{₀}{\ensuremath{_0}}
+\newunicodechar{ᵥ}{\ensuremath{_v}}
+\newunicodechar{γ}{\ensuremath{\gamma}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ζ}{\ensuremath{\zeta}}
+\newunicodechar{η}{\ensuremath{\eta}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{κ}{\ensuremath{\kappa}}
+\newunicodechar{ξ}{\ensuremath{\xi}}
+\newunicodechar{ω}{\ensuremath{\omega}}
+\newunicodechar{Γ}{\ensuremath{\Gamma}}
+\newunicodechar{𝒢}{\ensuremath{\mathcal{G}}}
+\newunicodechar{𝓔}{\ensuremath{\mathcal{E}}}
+\newunicodechar{𝓧}{\ensuremath{\mathcal{X}}}
+\newunicodechar{𝒬}{\ensuremath{\mathcal{Q}}}
+\newunicodechar{∪}{\ensuremath{\cup}}
+\newunicodechar{∩}{\ensuremath{\cap}}
+\DeclareUnicodeCharacter{2022}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2016}{\ensuremath{\|}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\usepackage{cite}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Effective Singular Moduli Equations and Modular Zilber-Pink Hold in Every Dimension},
+  pdfauthor={Dave Goel}
+}
+
+\definecolor{priorgreen}{RGB}{185,222,186}
+\definecolor{newgreen}{RGB}{27,122,46}
+\definecolor{failred}{RGB}{180,35,35}
+\definecolor{navy}{RGB}{24,62,122}
+\definecolor{slate}{RGB}{65,75,88}
+\definecolor{gold}{RGB}{172,110,0}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\AAsp}{\mathbb{A}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Ad}{\mathrm{Ad}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Opt}{\mathrm{Opt}}
+\newcommand{\comp}{\mathrm{comp}}
+\newcommand{\cone}{\mathrm{cone}}
+\newcommand{\ack}{\mathrm{ack}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\rank}{\mathrm{rank}}
+\newcommand{\adj}{\mathrm{adj}}
+\newcommand{\sltwo}{\mathfrak{sl}_2}
+\newcommand{\bG}{\bar\Gamma}
+\newcommand{\bQ}{\overline{\Q}}
+
+\title[Effective singular moduli equations and modular Zilber--Pink]{Effective Singular Moduli Equations and Modular Zilber--Pink Hold in Every Dimension}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11G18; Secondary 11F03, 11G15, 11J99, 14G35}
+\keywords{singular moduli, modular Zilber--Pink conjecture, Andr\'e--Oort conjecture, modular curves, Borwein--Klein modular forms, effective bounds, decision algorithm}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.35\baselineskip}
+\footnotesize First version: December 10, 2026. This version: December 10, 2026.
+\end{center}
+\vspace{0.35\baselineskip}
+
+\begin{abstract}
+Based on the effective pure Shimura Zilber--Pink and height theorems announced by Alp\"oge and an anonymous collaborator in December 2026 (whose proofs await release), we prove effective, uniform all-dimension bounds for singular moduli equations and modular Zilber--Pink in $Y(1)^n$. Constructing an explicit level-$3$ Segre cusp-form projective model of $Y(3)^n$ over $\Z$ via $C_4(\tau)=3\eta(\tau)^8$-weighted Borwein--Klein forms, a degree-$6$ Segre representation of $j$, a Cram\'er complexity dictionary ($|\Delta_m|\le 4\omega^2$, $N_{m,m'}\le 6\omega^3$), and Smith-normal-form Hecke independence, we obtain for arbitrary complex subvarieties $V\subset Y(1)^n$ and polynomials $P(j_1,\dots,j_n)=0$: coefficient-independent optimal-component counts, subpolynomial $D^{1/e}$ counts and polynomial-in-$D$ discriminant and cyclic isogeny-degree bounds (over finitely generated fields $K$ with $\deg_{\mathrm{fg}}(K)\le D$), and a unified explicit all-but-one bound for $j_1+j_2=c$ ($c\in\C$) and $j_1-j_2=c$ ($c\in\C\setminus\{0\}$). For varieties presented over $\bQ$, we further establish explicit degree and Weil-height bounds for $0$-dimensional optimal points alongside a terminating enumeration algorithm.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Singular moduli equations and the modular Zilber--Pink problem}\label{subsec:intro-gaps}
+A \emph{singular modulus} is the $j$-invariant $j(\tau)\in\bQ$ of an elliptic curve $E_\tau=\C/(\Z+\Z\tau)$ with complex multiplication by an imaginary quadratic order $\mathcal{O}$ of discriminant $\Delta(\tau)<0$. Inside the $n$-fold modular product $Y(1)^n\cong\AAsp^n_\C$, the special subvarieties are the irreducible components of loci cut out by fixing a subset of coordinates to singular moduli and imposing classical modular isogeny relations $\Phi_N(j_m,j_{m'})=0$ on pairs of the remaining coordinates. Two central unlikely-intersection conjectures---featured at the heart of Zannier's Hermann Weyl Lectures~\cite{Zannier2012} and Pila's Cambridge monograph~\cite{Pila2022}---govern how an algebraic subvariety $V\subset Y(1)^n$ meets these special loci:
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=0.98cm, y=0.96cm]
+  \tikzset{
+    priorbar/.style={draw=green!42!black, double=white, line width=0.85pt, double distance=1.5pt},
+    qualbar/.style={draw=teal!60!black, densely dashdotted, line width=1.45pt},
+    newbar/.style={draw=green!38!black, line width=2.6pt},
+    openbar/.style={draw=black!58, densely dashed, line width=1.1pt},
+    framebox/.style={draw=black!75, line width=0.7pt},
+    colsep/.style={draw=black!35, dotted, line width=0.55pt},
+    rowsep/.style={draw=black!30, line width=0.45pt}
+  }
+  \begin{scope}[xshift=0cm]
+    \node[font=\bfseries\small, anchor=south] at (2.85, 5.76) {BEFORE};
+    \node[anchor=south, text=black!75] at (2.85, 5.44) {Prior bounds in $Y(1)^n$};
+    \fill[black!16] (0, 0) rectangle (5.70, 5.36);
+    \fill[green!11] (0, 0) rectangle (5.70, 0.96);
+    \fill[green!11] (0, 0.96) rectangle (5.70, 1.92);
+    \fill[green!11] (0, 1.92) rectangle (5.70, 2.88);
+    \fill[green!9] (1.90, 2.88) rectangle (3.80, 3.84);
+    \foreach \y in {0.96, 1.92, 2.88, 3.84, 4.74} {
+      \draw[rowsep] (0, \y) -- (5.70, \y);
+    }
+    \draw[colsep] (1.90, 0) -- (1.90, 5.36);
+    \draw[colsep] (3.80, 0) -- (3.80, 5.36);
+    \draw[framebox] (0, 0) rectangle (5.70, 5.36);
+    \node[anchor=east, align=right, font=\tiny] at (-0.10, 0.48) {Linear eqs.\\[-1pt]\& $j_1 \pm j_2 = c$};
+    \node[anchor=east, align=right, font=\tiny] at (-0.10, 1.44) {Restricted\\[-1pt]hypersurf.\ (AO)};
+    \node[anchor=east, align=right, font=\tiny] at (-0.10, 2.40) {Arbitrary\\[-1pt]$P(j){=}0$ (AO)};
+    \node[anchor=east, align=right, font=\tiny] at (-0.10, 3.36) {Modular\\[-1pt]Zilber--Pink};
+    \node[anchor=east, align=right, font=\tiny] at (-0.10, 4.29) {$\bQ$ heights \&\\[-1pt]alg.\ enum.};
+    \node[anchor=east, align=right, font=\tiny] at (-0.10, 5.05) {Constant\\[-1pt]growth};
+    \node[align=center, anchor=north] at (0.95, -0.06) {$n = 2$\\[-1pt]{\tiny $Y(1)^2$}};
+    \node[align=center, anchor=north] at (2.85, -0.06) {$n = 3$\\[-1pt]{\tiny $Y(1)^3$}};
+    \node[align=center, anchor=north] at (4.75, -0.06) {$n \ge 4$\\[-1pt]{\tiny all dim.}};
+    \draw[priorbar] (0.16, 0.68) -- (5.54, 0.68);
+    \node[anchor=north, font=\tiny, scale=0.84, text=green!35!black, align=center] at (2.85, 0.54)
+      {\cite{BiluKuehne2020,Fowler2026}: eff.\ linear / $j_1{+}j_2{=}c$, $j_1{-}j_2{=}c{\ne}0$};
+    \draw[priorbar] (0.16, 1.64) -- (1.74, 1.64);
+    \draw[qualbar] (2.06, 1.64) -- (5.54, 1.64);
+    \node[anchor=north, font=\tiny, scale=0.84, text=green!35!black] at (0.95, 1.50) {\cite{Kuehne2012} eff.};
+    \node[anchor=north, font=\tiny, scale=0.82, text=teal!55!black] at (3.80, 1.50) {\cite{Binyamini2020,Fowler2026}: restricted families};
+    \draw[priorbar] (0.16, 2.60) -- (1.74, 2.60);
+    \draw[qualbar] (2.06, 2.60) -- (5.54, 2.60);
+    \node[anchor=north, font=\tiny, scale=0.84, text=green!35!black] at (0.95, 2.46) {\cite{Kuehne2012} eff.};
+    \node[anchor=north, font=\tiny, scale=0.80, text=teal!55!black, align=center] at (3.80, 2.48)
+      {\cite{Pila2011} ineff.; \cite{Jaswal2026a} eff.\ AO\\[-1pt](no arb.-$\C$ unif.\ count)};
+    \draw[priorbar] (0.16, 3.56) -- (1.74, 3.56);
+    \draw[qualbar] (2.06, 3.56) -- (3.64, 3.56);
+    \draw[openbar] (3.98, 3.56) -- (5.52, 3.56);
+    \node[anchor=north, font=\tiny, scale=0.76, text=green!35!black, align=center] at (0.95, 3.46) {\cite{Kuehne2012} eff.\\[-1pt](AO = ZP)};
+    \node[anchor=north, font=\tiny, scale=0.75, text=teal!55!black, align=center] at (2.85, 3.46)
+      {\cite{Jaswal2026b,Papas2026}\\[-1pt]curves (qual.)};
+    \node[anchor=north, font=\tiny, scale=0.72, text=black!82, align=center] at (4.75, 3.46)
+      {\textbf{OPEN} (arb.\ $V$);\\[-1pt]\cite{HabeggerPila2012} asym., \cite{AslanyanEterovicFowler2025} gen.};
+    \draw[openbar] (0.18, 4.54) -- (5.52, 4.54);
+    \node[fill=white, draw=black!48, rounded corners=1.2pt, inner sep=1.8pt, font=\tiny, scale=0.78, text=black!88, align=center] at (2.85, 4.18)
+      {\textbf{OPEN:} explicit $\bQ$ Weil heights\\[-1pt]\& terminating enumeration};
+    \draw[openbar] (0.18, 5.18) -- (5.52, 5.18);
+    \node[anchor=north, font=\tiny, scale=0.78, text=black!84] at (2.85, 5.10)
+      {\textbf{OPEN:} polynomial bounds in general};
+  \end{scope}
+  \draw[-{Latex[length=2.4mm, width=1.8mm]}, line width=1.2pt, black!75] (5.86, 2.68) -- (6.42, 2.68);
+  \begin{scope}[xshift=6.58cm]
+    \node[font=\bfseries\small, anchor=south] at (2.85, 5.76) {AFTER (this paper)};
+    \node[anchor=south, text=green!36!black] at (2.85, 5.44) {Based on Theorem~\ref{thm:alpoge} (Lemmas self-contained)};
+    \fill[green!13] (0, 0) rectangle (5.70, 4.74);
+    \fill[black!16] (0, 4.74) rectangle (5.70, 5.36);
+    \foreach \y in {0.96, 1.92, 2.88, 3.84} {
+      \draw[green!40!black!55, line width=0.45pt] (0, \y) -- (5.70, \y);
+    }
+    \draw[black!55, line width=0.65pt] (0, 4.74) -- (5.70, 4.74);
+    \draw[colsep] (1.90, 0) -- (1.90, 4.74);
+    \draw[colsep] (3.80, 0) -- (3.80, 4.74);
+    \draw[framebox] (0, 0) rectangle (5.70, 5.36);
+    \node[align=center, anchor=north] at (0.95, -0.06) {$n = 2$\\[-1pt]{\tiny $Y(1)^2$}};
+    \node[align=center, anchor=north] at (2.85, -0.06) {$n = 3$\\[-1pt]{\tiny $Y(1)^3$}};
+    \node[align=center, anchor=north] at (4.75, -0.06) {$n \ge 4$\\[-1pt]{\tiny all dim.}};
+    \draw[priorbar] (0.16, 0.78) -- (5.54, 0.78);
+    \draw[newbar] (0.14, 0.56) -- (5.56, 0.56);
+    \node[anchor=north, font=\tiny, scale=0.77, text=green!28!black] at (2.85, 0.44)
+      {\textbf{Thm.~\ref{thm:ao}(2):} linear classif.\ + explicit $\Delta_{\mathrm{sum}}$};
+    \draw[priorbar] (0.16, 1.74) -- (1.74, 1.74);
+    \draw[qualbar] (2.06, 1.74) -- (5.54, 1.74);
+    \draw[newbar] (0.14, 1.50) -- (5.56, 1.50);
+    \node[anchor=north, font=\tiny, scale=0.77, text=green!28!black] at (2.85, 1.38)
+      {\textbf{Thm.~\ref{thm:ao}(1):} all-$n$, arb.\ deg., $D^{1/e}$ \& $|\Delta_m|$};
+    \draw[priorbar] (0.16, 2.70) -- (1.74, 2.70);
+    \draw[qualbar] (2.06, 2.70) -- (5.54, 2.70);
+    \draw[newbar] (0.14, 2.46) -- (5.56, 2.46);
+    \node[anchor=north, font=\tiny, scale=0.77, text=green!28!black] at (2.85, 2.34)
+      {\textbf{Thm.~\ref{thm:ao}(1):} coeff.-indep.\ $\ack(22, 18nd{+}s'_n{+}1)$};
+    \draw[priorbar] (0.16, 3.74) -- (1.74, 3.74);
+    \draw[qualbar] (2.06, 3.74) -- (3.64, 3.74);
+    \draw[newbar] (0.14, 3.56) -- (5.56, 3.56);
+    \node[anchor=north, font=\tiny, scale=0.72, text=green!28!black, align=center] at (2.85, 3.49)
+      {\textbf{Thm.~\ref{thm:mzp}:} eff.\ unif.\ modular ZP, arb.\ $V \subset Y(1)^n$\\[-1.5pt]
+       $|\Delta_m| \le 4\omega^2$, cyclic isogeny $N_{m,m'} \le 6\omega^3$};
+    \draw[newbar] (0.14, 4.52) -- (5.56, 4.52);
+    \node[anchor=north, font=\tiny, scale=0.75, text=green!28!black, align=center] at (2.85, 4.40)
+      {\textbf{Thm.~\ref{thm:heights}:} $h(j(\tau_m)) \le 24\log(c_n(b){+}2){+}10$\\[-1pt]
+       \& terminating $\widetilde{\delta}_{\cS}$ enumeration};
+    \draw[openbar] (0.18, 5.18) -- (5.52, 5.18);
+    \node[anchor=north, font=\tiny, scale=0.76, text=black!85] at (2.85, 5.10)
+      {\textbf{OPEN (\S\ref{sec:discussion}):} polynomial vs.\ Ackermann bounds};
+  \end{scope}
+  \begin{scope}[yshift=-1.02cm]
+    \draw[priorbar] (-1.20, 0.02) -- (-0.72, 0.02);
+    \node[anchor=west] at (-0.64, 0.02) {Prior eff.};
+    \draw[qualbar] (0.95, 0.02) -- (1.45, 0.02);
+    \node[anchor=west] at (1.52, 0.02) {Prior qual.\ / restricted};
+    \fill[green!13, draw=green!38!black, line width=0.7pt] (4.95, -0.10) rectangle (5.45, 0.14);
+    \draw[newbar] (4.97, 0.02) -- (5.43, 0.02);
+    \node[anchor=west] at (5.52, 0.02) {Proved (this paper, via Thm.~\ref{thm:alpoge})};
+    \fill[black!16, draw=black!55, dashed, line width=0.55pt] (10.35, -0.10) rectangle (10.85, 0.14);
+    \node[anchor=west] at (10.92, 0.02) {Open};
+  \end{scope}
+\end{tikzpicture}
+\caption{Before-and-after landscape of singular moduli equations and the modular Zilber--Pink conjecture in $Y(1)^n$ across ambient dimensions ($n=2,3,\ge 4$ displayed; Theorems~\ref{thm:mzp}--\ref{thm:heights} cover all $n\ge 1$) and six problem regimes (based on Theorem~\ref{thm:alpoge}). Prior effective bounds (double-line tracks, pale green: \cite{Kuehne2012} in $Y(1)^2$, \cite{BiluKuehne2020,Fowler2026} for linear equations, $j_1+j_2=c$, and nonzero $j_1-j_2=c$) and prior qualitative or restricted-family results (dash-dotted tracks: \cite{Pila2011,Binyamini2020,HabeggerPila2012,AslanyanEterovicFowler2025,Jaswal2026a,Jaswal2026b,Papas2026}) on the left are preserved on the right, where Theorems~\ref{thm:mzp}--\ref{thm:heights} fill all five proved bands across every dimension $n\ge 1$ in dark green (with singular-moduli counts on $V_P^{\mathrm{CM,isol}}$, complexity bounds on $\langle W\rangle_{\mathrm{sp}}$ for $W\in\Opt(V)$, and heights/enumeration for $\bQ$-presented varieties of Theorem~\ref{thm:heights}). The top grey band marks the sixth regime: the remaining open frontier of replacing Ackermann and tower constants by polynomial bounds (\S\ref{sec:discussion}).}
+\label{fig:overview}
+\end{figure}
+
+\begin{enumerate}
+  \item \emph{Effective Andr\'e--Oort and polynomial equations in singular moduli.} Pila~\cite{Pila2011} established the qualitative Andr\'e--Oort conjecture for $Y(1)^n$ via o-minimality and Siegel's ineffective lower bound for class numbers. K\"uhne~\cite{Kuehne2012} gave the first effective Andr\'e--Oort theorem in $Y(1)^2$; Bilu, Luca, and Pizarro-Madariaga resolved rational products~\cite{BiluLucaPizarro2016} and proved Riffaut's conjecture on trinomials under GRH together with partial GRH-free restrictions~\cite[Theorems~1.2--1.4]{BiluLucaPizarro2022}; Bilu and K\"uhne~\cite[Theorem~1]{BiluKuehne2020} proved effective bounds for arbitrary linear equations in singular moduli over $\bQ$ (which, applied to $x_1+x_2=x_3+x_4$, already yields an effective all-but-one discriminant bound for $j_1+j_2=c$ across all $c\in\C$ and for $j_1-j_2=c$ across all $c\in\C\setminus\{0\}$); Binyamini~\cite{Binyamini2020} established effective bounds for restricted hypersurface classes; Jaswal~\cite{Jaswal2026a} obtained polynomial-in-degree effective Andr\'e--Oort bounds for general Shimura varieties using a Cureton--Thorner zero-free half-plane; and Fowler~\cite[Theorem~1.2]{Fowler2026} proved uniform effective Andr\'e--Oort bounds for diagonal $\bQ$-hypersurfaces $a_1 x_1^m+\dots+a_n x_n^m=b$ (independently giving the all-but-one bound for $j_1+j_2=c$ and nonzero differences $j_1-j_2=c$ at $n=4, m=d=1$). Yet for general polynomials $P(j_1,\dots,j_n)=0$ of arbitrary degree over arbitrary complex fields $K\subset\C$, completely uniform coefficient-independent counts, explicit discriminant bounds, and terminating $\bQ$ enumeration algorithms remained out of reach.
+  \item \emph{Effective and uniform modular Zilber--Pink in all dimensions.} Beyond CM points, Pink's conjecture~\cite{Pink2005} predicts finiteness of maximal atypical intersections of any subvariety $V\subset Y(1)^n$ with special subvarieties of all dimensions (including non-CM multi-isogeny loci). Habegger and Pila~\cite[Theorem~1]{HabeggerPila2012} proved qualitative Zilber--Pink for irreducible asymmetric curves over $\bQ$ in $Y(1)^n$ not contained in any proper special subvariety; Aslanyan, Eterovi\'c, and Fowler~\cite{AslanyanEterovicFowler2025} established qualitative modular Zilber--Pink for geometrically generic varieties via Ax--Schanuel; and recently Jaswal~\cite{Jaswal2026b} (via the $G$-function method) and Papas~\cite{Papas2026} proved qualitative Zilber--Pink for curves in $Y(1)^3$. Neither arbitrary subvarieties $V\subset Y(1)^n$ of arbitrary dimension and codimension nor effective uniform bounds on counts, discriminants, cyclic isogeny degrees, and $\bQ$ heights were available.
+\end{enumerate}
+
+Based on Theorem~\ref{thm:alpoge}, we resolve both problems in full dimension $n\ge 1$ and arbitrary degree $d\ge 1$ by constructing an explicit, completely self-contained level-$3$ cusp-form projective model of $Y(3)^n$ over $\Z$ that plugs directly into the pure Shimura formalism of~\cite{Alpoge2026}. Our key geometric bridge is the weight-$6$ Segre embedding built from $C_4(\tau)=3\eta(\tau)^8$-weighted Borwein--Klein weight-$1$ modular forms (Lemma~\ref{lem:segre-model}), which simultaneously satisfies Petersson cusp decay (\texttt{IsForm.bdd}), separates $\bar\Gamma(3)^n$-orbits (\texttt{sep}), cuts out the Segre cone over $\Z$ by quadratic equations of coefficient size at most~$2$ (\texttt{eqn}), and expresses each $j(\tau_m)$ as an exact degree-$6$ quotient with nonvanishing denominator on the entire cone (Lemma~\ref{lem:j-segre}). Pairing this model with an explicit Cram\'er/primitive-denominator complexity dictionary (Lemma~\ref{lem:cramer}) and a $5$-line Smith-normal-form linear independence proof for Hecke translates of $j$ (Lemma~\ref{lem:snf-indep}) yields Theorems~\ref{thm:mzp}--\ref{thm:heights}. Figure~\ref{fig:overview} summarizes the shift from prior special-case and qualitative results to effective, uniform all-dimension theorems and algorithms.
+
+
+\subsection{Standing pure Shimura input and companion context}\label{subsec:standing}
+Throughout this paper, we take as our standing pure Shimura input the effective and height-bounded Zilber--Pink statements recorded in Theorem~\ref{thm:alpoge}, announced by Alp\"oge and an anonymous collaborator on 7~December~2026~\cite{Alpoge2026} (see also~\cite{FortyOne2026}) and quoted verbatim in Appendix~\ref{app:lean} from \texttt{ZilberPinkConjecture.lean} and \texttt{ZilberPinkHeights.lean}. The authors released formal Lean~4 theorem statements whose proofs are not yet public; accordingly, all main results below are explicit, elementary deductions from Theorem~\ref{thm:alpoge}. We rely exclusively on the \texttt{PureShimura} and \texttt{PureShimuraBounds} namespaces of~\cite{Alpoge2026} (never on \texttt{MixedShimura}). This paper is the modular-product companion to~\cite{GoelPureShimuraAPZ2026}, which develops the general pure Shimura master engine (see~\cite[Propositions~2.2--2.7]{GoelPureShimuraAPZ2026}) and effective generalized Andr\'e--Pink--Zannier; to keep the present work completely self-contained, we give direct self-contained proofs of the modular Lie-lattice, reductivity, and cusp-form facts needed on $Y(1)^n$.
+
+\subsection{Main results}\label{subsec:main-results}
+Let $\ack(0,m)=m+1$, $\ack(k+1,0)=\ack(k,1)$, and $\ack(k+1,m+1)=\ack(k,\ack(k+1,m))$ be the Ackermann function, and let $\mathrm{tower}_0(x)=x$, $\mathrm{tower}_{k+1}(x)=2^{\mathrm{tower}_k(x)}$ be the iterated power tower. Set $A(x):=\ack(20,x+9)$ (matching \texttt{ackermannBound} in~\cite{Alpoge2026}). For each integer $n\ge 1$, define
+\begin{equation}\label{eq:params}
+  s_n:=\max(3^n,n!,3n,3),\quad
+  s'_n:=\max(3n,12^n n!),\quad
+  R_n:=A(s_n),\quad
+  \kappa_n:=A(R_n)=A(A(s_n)),
+\end{equation}
+and for integers $d,e\ge 1$ set
+\begin{equation}\label{eq:C2tilde}
+  \widetilde{C}_2(n,d,e):=R_n\cdot\mathrm{tower}_{9n^2+99}(6nd+e+\kappa_n).
+\end{equation}
+Recall that a subfield $K\subset\C$ is \emph{finitely generated of degree at most $D$} (written $\deg_{\mathrm{fg}}(K)\le D$) if there exist $m\ge 0$ and algebraically independent elements $t_1,\dots,t_m\in\C$ over $\Q$ such that $[K:\Q(t_1,\dots,t_m)]\le D$. A polynomial $P\in\Z[X_1,\dots,X_r]$ has \emph{size at most $b$} if $\deg P\le b$ and every coefficient of $P$ has absolute value at most~$b$.
+
+\begin{theorem}[Effective uniform all-$n$ modular Zilber--Pink in $Y(1)^n$]\label{thm:mzp}
+Based on Theorem~\ref{thm:alpoge}, let $n,d\ge 1$, and let $V\subset Y(1)^n\cong\AAsp^n_\C$ be any closed algebraic subset cut out by polynomials $P\in\cG_0\subset\C[j_1,\dots,j_n]$ of total degree at most~$d$.
+\begin{enumerate}
+  \item \emph{Coefficient-independent uniform bound.} The number of optimal subvarieties of $V$ \textup{(}and hence, when $V$ is irreducible, the number of maximal atypical subvarieties of $V$ inside its smallest special closure $S_V=\langle V\rangle_{\mathrm{sp}}$\textup{)} satisfies
+  \begin{equation}\label{eq:unif-count}
+    \bigl|\Opt(V)\bigr|\le\ack(22,\,18nd+s'_n+1),
+  \end{equation}
+  completely independent of the coefficients and field of definition of $\cG_0$.
+  \item \emph{Subpolynomial counts and polynomial discriminant and isogeny bounds.} Suppose $\cG_0\subset K[j_1,\dots,j_n]$ for a subfield $K\subset\C$ with $\deg_{\mathrm{fg}}(K)\le D$. Then for every integer $e\ge 1$,
+  \begin{equation}\label{eq:subpoly-count}
+    \bigl|\Opt(V)\bigr|\le\widetilde{C}_2(n,d,e)\,D^{1/e},
+  \end{equation}
+  and for every optimal subvariety $W\in\Opt(V)$ \textup{(}in particular, when $V$ is irreducible, every maximal atypical subvariety of $V$\textup{)}, its smallest containing special subvariety $S=\langle W\rangle_{\mathrm{sp}}$ satisfies:
+  \begin{itemize}
+    \item every CM coordinate $m$ of $S$ has endomorphism discriminant bounded by
+    \begin{equation}\label{eq:disc-bound}
+      |\Delta(\tau_m)|\le 4\bigl(\widetilde{C}_2(n,d,1)\,D\bigr)^{2\kappa_n};
+    \end{equation}
+    \item every modular isogeny relation $\Phi_{N_{m,m'}}(j_m,j_{m'})=0$ defining $S$ has minimal cyclic isogeny degree bounded by
+    \begin{equation}\label{eq:isog-bound}
+      N_{m,m'}\le 6\bigl(\widetilde{C}_2(n,d,1)\,D\bigr)^{3\kappa_n}.
+    \end{equation}
+  \end{itemize}
+  In particular, if $V\subset Y(1)^n$ \textup{(}$n\ge 3$\textup{)} is an irreducible curve not contained in any proper special subvariety, then every point of $V$ satisfying at least two independent CM or isogeny relations is a $0$-dimensional optimal point of $V$ and obeys~\eqref{eq:unif-count}--\eqref{eq:isog-bound}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Effective and uniform all-$n$ polynomial relations among singular moduli]\label{thm:ao}
+Based on Theorem~\ref{thm:alpoge}, let $n,d\ge 1$ and let $P\in\C[j_1,\dots,j_n]$ be a nonzero polynomial of total degree at most~$d$, defining $V_P=\{P=0\}\subset Y(1)^n$. Let $V_P^{\mathrm{CM,isol}}$ denote the set of singular-moduli tuples $(j(\tau_1),\dots,j(\tau_n))\in V_P$ not contained in any positive-dimensional special subvariety of $V_P$.
+\begin{enumerate}
+  \item \emph{All-$n$ effective uniform Andr\'e--Oort over $\C$.} Every point of $V_P^{\mathrm{CM,isol}}$ is a $0$-dimensional optimal subvariety of $V_P$. Hence $|V_P^{\mathrm{CM,isol}}|\le\ack(22,\,18nd+s'_n+1)$, and whenever $P\in K[j_1,\dots,j_n]$ with $\deg_{\mathrm{fg}}(K)\le D$, one has $|V_P^{\mathrm{CM,isol}}|\le\widetilde{C}_2(n,d,e)\,D^{1/e}$ for every $e\ge 1$ and
+  \begin{equation}\label{eq:ao-disc}
+    \max_{1\le m\le n}|\Delta(\tau_m)|\le 4\bigl(\widetilde{C}_2(n,d,1)\,D\bigr)^{2\kappa_n}
+  \end{equation}
+  for every $(\tau_1,\dots,\tau_n)\in V_P^{\mathrm{CM,isol}}$.
+  \item \emph{Linear equations and unified explicit recovery of the all-but-one bound for $j_1+j_2=c$ and nonzero $j_1-j_2=c$.} Let $\alpha_1,\dots,\alpha_n\in\C^\times$ and $c\in\C$. A positive-dimensional special subvariety $S\subset Y(1)^n$ lies in the hyperplane $V=\{\sum_{m=1}^n\alpha_m j_m=c\}$ if and only if its fixed CM coordinates contribute~$c$ \textup{(}$\sum_{m\in I_{\mathrm{CM}}}\alpha_m j(\tau_m)=c$\textup{)} and the coefficients $\alpha_m$ sum to~$0$ in every class of identical moving coordinate functions on~$S$. In particular, if $\sum_{m\in I}\alpha_m\ne 0$ for every nonempty index set $I\subseteq\{1,\dots,n\}$, then $V$ contains no positive-dimensional special subvariety without constant coordinates; for $n=2$ and $\alpha_1+\alpha_2\ne 0$, $V$ contains no positive-dimensional special subvariety at all. Moreover, setting the explicit computable absolute constant
+  \begin{equation}\label{eq:delta-sum}
+    \Delta_{\mathrm{sum}}:=4\,\widetilde{C}_2(4,1,1)^{2\kappa_4}
+  \end{equation}
+  \textup{(}independent of $c\in\C$, algebraic or transcendental; recovering with explicit $\Delta_{\mathrm{sum}}$ the qualitative effective existence already implied by~\cite[Theorem~1]{BiluKuehne2020} and~\cite[Theorem~1.2]{Fowler2026}\textup{)}:
+  \begin{itemize}
+    \item for every $c\in\C$, at most one unordered pair $\{j(\tau_1),j(\tau_2)\}$ of singular moduli with $\max(|\Delta(\tau_1)|,|\Delta(\tau_2)|)>\Delta_{\mathrm{sum}}$ satisfies $j(\tau_1)+j(\tau_2)=c$;
+    \item for every $c\in\C\setminus\{0\}$, at most one ordered pair $(j(\tau_1),j(\tau_2))$ of singular moduli with $\max(|\Delta(\tau_1)|,|\Delta(\tau_2)|)>\Delta_{\mathrm{sum}}$ satisfies $j(\tau_1)-j(\tau_2)=c$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Effective $\bQ$ height bounds and terminating algorithmic enumeration]\label{thm:heights}
+Based on Theorem~\ref{thm:alpoge}, let $n,b\ge 1$ and let $V\subset Y(1)^n$ be cut out over $\Q(\eta)$ \textup{(}where $\eta\in\bQ$ is annihilated by a nonzero polynomial in $\Z[T]$ of size at most~$b$\textup{)} by a finite set $\cG_0$ of polynomials of total degree at most~$b$ whose coefficients are integer polynomials in $\eta$ of size at most~$b$. Set $b':=(3^{10}b)^{nb+2}$ and let $c_n(b):=A^{\circ 12}(b'+s_n)$ denote the $12$-fold iterate of $x\mapsto A(x)=\ack(20,x+9)$ evaluated at $b'+s_n$.
+\begin{enumerate}
+  \item \emph{Explicit algebraic degree and Weil height bounds.} Every $0$-dimensional optimal point $x=(j(\tau_1),\dots,j(\tau_n))\in V$ \textup{(}including every isolated CM point, and---when $V\subset Y(1)^n$ with $n\ge 3$ is a Hodge-generic curve---every point satisfying at least two independent CM or isogeny relations, as in Theorem~\ref{thm:mzp}(2)\textup{)} satisfies, for all $m=1,\dots,n$,
+  \begin{equation}\label{eq:weil-height}
+    [\Q(j(\tau_m)):\Q]\le c_n(b),
+    \qquad
+    h\bigl(j(\tau_m)\bigr)\le 24\log\bigl(c_n(b)+2\bigr)+10,
+  \end{equation}
+  where $h(\alpha)$ denotes the absolute logarithmic Weil height.
+  \item \emph{Finite algorithmic enumeration.} There is an explicit terminating algorithm that, given the finite defining data $(\eta,\cG_0)$ of $V$ over $\bQ$, computes the exact list of all optimal subvarieties of $V$ \textup{(}and hence all maximal atypical subvarieties of each geometrically irreducible component of $V$, all $0$-dimensional optimal points, and all isolated CM points of $V$\textup{)}.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:comparison} summarizes the exact scope of Theorems~\ref{thm:mzp}--\ref{thm:heights} relative to prior literature.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of prior literature and the present results in $Y(1)^n$ (all new results based on Theorem~\ref{thm:alpoge}).}
+\label{tab:comparison}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{6.5cm}@{}}
+\toprule
+\textbf{Problem in $Y(1)^n$} & \textbf{Best prior result} & \textbf{This paper (based on Theorem~\ref{thm:alpoge})} \\
+\midrule
+General singular moduli $P(j_1,\dots,j_n)=0$ & Ineffective finiteness over $\C$~\cite{Pila2011}; effective for $n=2$~\cite{Kuehne2012}, linear~\cite{BiluKuehne2020}, diagonal $\bQ$~\cite{Fowler2026}, restricted~\cite{Binyamini2020}, or polynomial AO via zero-free half-planes~\cite{Jaswal2026a}. & On $V_P^{\mathrm{CM,isol}}$ for \emph{all} $n,d\ge 1$ and $P\in\C[j_1,\dots,j_n]$: count $\le\ack(22,18nd+s'_n+1)$; over $K$ ($\deg_{\mathrm{fg}}(K)\le D$), $\widetilde{C}_2 D^{1/e}$ and $|\Delta_m|\le 4(\widetilde{C}_2 D)^{2\kappa_n}$ (Theorem~\ref{thm:ao}(1)). \\
+\addlinespace[2pt]
+Linear $j_1+j_2=c$ \& nonzero $j_1-j_2=c$ & Effective linear bounds~\cite[Theorem~1]{BiluKuehne2020} and~\cite[Theorem~1.2]{Fowler2026} yield qualitative effective all-but-one bound; Riffaut trinomials under GRH + partial GRH-free~\cite{BiluLucaPizarro2022}. & Exact linear special-subvariety classification for all $n$ via SNF Hecke independence (Lemma~\ref{lem:snf-indep}); unified explicit recovery of all-but-one bound with $\Delta_{\mathrm{sum}}$ (Theorem~\ref{thm:ao}(2)). \\
+\addlinespace[2pt]
+Modular Zilber--Pink for $V\subset Y(1)^n$ & Qualitative for asymmetric $\bQ$-curves~\cite[Theorem~1]{HabeggerPila2012}, curves in $Y(1)^3$~\cite{Jaswal2026b,Papas2026}, and geometrically generic $V$~\cite{AslanyanEterovicFowler2025}. & For \emph{all} $V\subset Y(1)^n$ ($n\ge 1$): uniform $|\Opt(V)|$~\eqref{eq:unif-count}; when $\deg_{\mathrm{fg}}(K)\le D$, $\widetilde{C}_2 D^{1/e}$ and $|\Delta_m|\le 4\omega^2$, $N_{m,m'}\le 6\omega^3$ on $\langle W\rangle_{\mathrm{sp}}$ for every $W\in\Opt(V)$ (Theorem~\ref{thm:mzp}). \\
+\addlinespace[2pt]
+$\bQ$ heights \& exact enumeration & No general effective Weil-height bound for non-CM optimal points or terminating optimal-poset enumeration. & Degree $\le c_n(b)$, $h(j(\tau_m))\le 24\log(c_n(b)+2)+10$, and terminating enumeration via approximate-defect poset filter $\widetilde{\delta}_{\cS}(W)$ (Theorem~\ref{thm:heights}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pure Shimura Input and Modular Preliminaries}\label{sec:prelim}
+
+\subsection{The pure Shimura formalism}\label{subsec:alpoge-formalism}
+We recall the exact pure Shimura definitions from~\cite{Alpoge2026} (quoted verbatim in Appendix~\ref{app:lean}). Let $N\ge 1$. An \emph{integer Lie lattice} of rank $N$ is a tuple $L=(c_1,\dots,c_N)$ of matrices $c_i\in M_N(\Z)$ satisfying skew-symmetry $(c_i)_{k,j}=-(c_j)_{k,i}$ and the Jacobi identity $c_i c_j - c_j c_i = \sum_{k=1}^N (c_i)_{k,j} c_k$. For any commutative ring $R$ and $x=(x_1,\dots,x_N)\in R^N$, the \emph{adjoint matrix} is $\ad_L(x):=\sum_{i=1}^N x_i c_i\in M_N(R)$, defining the Lie bracket $[x,y]_L:=\ad_L(x)y$, and the \emph{Killing matrix} $\kappa_L\in M_N(\Z)$ has entries $(\kappa_L)_{i,j}=\tr(c_i c_j)$. The \emph{period domain} is
+\begin{equation}\label{eq:period-domain}
+  \cP(L):=\Bigl\{J\in\R^N:\ad_L(J)^3=-\ad_L(J)\;\text{ and }\;-\kappa_L\bigl(I_N+2\ad_L(J)^2\bigr)\succ 0\Bigr\},
+\end{equation}
+where $M\succ 0$ means symmetric positive definite. Fix $J_0\in\cP(L)$, let $D=D(L,J_0)$ be the connected component of $\cP(L)$ containing $J_0$, and let $d=d(L,J_0):=\frac{1}{2}\rank_\R(\ad_L(J_0))$ be its complex dimension. A \emph{frame matrix} at $J\in D$ is $B\in M_{N\times d}(\C)$ of rank~$d$ with $\ad_L(J)B=iB$; the set of all frame matrices is the frame bundle $\cF(D)$.
+
+An integer matrix $\gamma\in\GL_N(\Z)$ lies in $\Aut(L,J_0)$ if $\gamma\,\ad_L(x)=\ad_L(\gamma x)\gamma$ for all $x\in\Z^N$ and $\gamma\cdot D=D$. A subgroup $\Gamma\le\Aut(L,J_0)$ is \emph{arithmetic of index $\le s$} if there is a set $T\subset\GL_N(\Z)$ of at most $s$ left coset representatives of $\Gamma$ in $\Aut(L,J_0)$. For $M\ge 1$, the level-$M$ congruence subgroup is $\Gamma(L,J_0;M):=\langle\gamma\in\Aut(L,J_0):\gamma\equiv I_N\pmod M\rangle$. The lattice $L$ is \emph{$s$-small} if $N\le s$ and $|(c_i)_{j,k}|\le s$ for all $i,j,k$.
+
+An \emph{automorphic form of canonical weight $k\in\N$} for $(L,J_0,\Gamma)$ (written $f\in\cA_k(L,J_0,\Gamma)$) is a holomorphic function $f:\cF(D)\to\C$ satisfying $f(Bg)(\det g)^k=f(B)$ for all $g\in\GL_d(\C)$, $f(\gamma B)=f(B)$ for all $\gamma\in\Gamma$, and Petersson boundedness: there exists $C\in\R$ such that
+\begin{equation}\label{eq:petersson}
+  |f(B)|^2\cdot\bigl|\det(B^\dagger\kappa_L B)\bigr|^k\le C
+\end{equation}
+for all $J\in D$ and all frames $B$ at $J$. A subset $W\subseteq D$ is \emph{closed} if it is the common zero locus of a family in $\bigcup_{k\ge 0}\cA_k(L,J_0,\Gamma)$ (\emph{cut out in weight $\le\delta$} if all defining forms have $k\le\delta$), and a \emph{subvariety} if it is nonempty, closed, and irreducible; its Krull dimension $\dim W$ is the supremum of lengths of strict chains of subvarieties in $W$. A subset $S\subseteq D$ is \emph{special} if $S=\Gamma\cdot D_U$ where $U\le\Q^N$ is a $\Q$-Lie subalgebra with $D_U:=D\cap U_\R\ne\emptyset$. The \emph{defect} of a subvariety $W$ is $\delta(W):=\min\{\dim S:S\text{ special},\,W\subseteq S\}-\dim W$. A subvariety $W\subseteq V$ is \emph{optimal in $V$} if $\delta(W)<\delta(W')$ for every subvariety $W'$ with $W\subsetneq W'\subseteq V$; $W\subseteq V\subseteq S$ ($S$ special) is \emph{atypical for $(S,V)$} if $W$ is a maximal subvariety of $V\cap T$ for some special $T\subseteq S$ with $\dim V+\dim T<\dim W+\dim S$. A special subvariety $S=\Gamma\cdot D_U$ has \emph{complexity $\le\omega$} if $U=\operatorname{span}_\Q(A)$ for some $A\subseteq\Z^N$ with $\|a\|_\infty\le\omega$ for all $a\in A$.
+
+Given a tuple $\Theta=(\Theta_1,\dots,\Theta_r)$ of forms of canonical weight $k$ for $(L,J_0,\Gamma_0)$, the \emph{cone} of $W\subseteq D$ is $\cone_\Theta(W):=\{s(\Theta_1(B),\dots,\Theta_r(B)):J\in W,\,B\text{ frame at }J,\,s\in\C^\times\}\subseteq\C^r$. The tuple $\Theta$ is a \emph{projective model of size $R$ over $\zeta\in\C$} for $(L,J_0,\Gamma_0)$ if: (\texttt{card}) $r\le R$; (\texttt{form}) $1\le k\le R$, each $\Theta_i\in\cA_k(L,J_0,\Gamma_0)$, and for every $j\ge 0$, every $f\in\cA_{kj}(L,J_0,\Gamma_0)$, and every $x\in\cone_\Theta(D)$, there exist homogeneous $P,Q\in\C[X_1,\dots,X_r]$ of degrees $e+j$ and $e$ with $Q(x)\ne 0$ and $f(B)Q(\Theta(B))=P(\Theta(B))$ on $\cF(D)$; (\texttt{ne}) $0\notin\cone_\Theta(D)$; (\texttt{sep}) $\cone_\Theta(\{J\})=\cone_\Theta(\{J'\})\implies\exists\gamma\in\Gamma_0,\,J'=\gamma J$; (\texttt{alg}) $\zeta$ is annihilated by a nonzero polynomial in $\Z[T]$ of size $\le R$; and (\texttt{eqn}) there exist sets $\cE,\cX\subset\Z[T,X_1,\dots,X_r]$ of polynomials of size $\le R$ such that $\cone_\Theta(D)=\{x\in\C^r:P(\zeta,x)=0\;\forall P\in\cE,\;\exists Q\in\cX,\,Q(\zeta,x)\ne 0\}$. A closed $V\subseteq D$ is \emph{cut out over $K$ in degree $\le\delta$} if $V=\{J\in D:P(x)=0\;\forall P\in\cG,\,\forall x\in\cone_\Theta(\{J\})\}$ for $\cG\subset K[X_1,\dots,X_r]$ of total degree $\le\delta$, and \emph{cut out over integers of size $\le b$} if defined on $\cone_\Theta(\{J\})$ by $P(\eta,x)=0$ with $P\in\Z[T,X_1,\dots,X_r]$ of size $\le b$ and $\eta\in\bQ$ annihilated by a nonzero $P_0\in\Z[T]$ of size $\le b$.
+
+\begin{theorem}[Alp\"oge and collaborator~\cite{Alpoge2026}, \texttt{PureShimura} and \texttt{PureShimuraBounds}]\label{thm:alpoge}
+Let $L$ be an $s$-small integer Lie lattice of rank $N$, $J_0\in\cP(L)$, and $\Gamma\le\Aut(L,J_0)$ an arithmetic subgroup of index at most~$s$. Set $A(x):=\ack(20,x+9)$, $\kappa_s:=A(A(s))$, $T_N(\kappa,\delta,e):=\mathrm{tower}_{N^2+99}(\delta+e+\kappa)$, and $c_s(b):=A^{\circ 12}(b+s)$.
+\begin{enumerate}
+  \item \emph{Pure Shimura Zilber--Pink \textup{(}\texttt{PureShimura.ZilberPink}\textup{)}.} Every $\Gamma$-orbit $\Gamma\cdot J$ and every special set $S$ is a subvariety of $D$; $\dim D=d(L,J_0)$; every subvariety $W\subseteq D$ lies in a unique smallest special subvariety $\langle W\rangle_{\mathrm{sp}}$; every subvariety $V\subseteq D$ has finitely many optimal subvarieties; and for every special $S$ and subvariety $V\subseteq S$, every atypical subvariety for $(S,V)$ lies in one of finitely many maximal atypical subvarieties.
+  \item \emph{Weight-only uniform bound \textup{(}\texttt{PureShimuraBounds.EffectiveBound}\textup{)}.} Every closed $V\subseteq D$ is cut out in some weight $\delta$, and whenever $V$ is cut out in weight $\le\delta$, $|\Opt(V)|\le\ack(22,\delta+s+1)$ and each $W\in\Opt(V)$ is an irreducible component of a closed $Z$ cut out in weight $\le\ack(22,\delta+s+1)$.
+  \item \emph{Arbitrary projective-model transfer \textup{(}\texttt{PureShimuraBounds.AnyModelBounds}\textup{)}.} For every integer $M$ with $0<M\le s$ and $3\mid M$, if $\Theta$ is any projective model of size $\le s$ over $\zeta$ for $(L,J_0,\Gamma\cap\Gamma(L,J_0;M))$, then there exists $\xi\in\bQ$ \textup{(}annihilated by a nonzero integer polynomial of size $\le A(s)$\textup{)} such that $\Theta$ is a projective model of size $A(s)$ over $\xi$ satisfying:
+  \begin{itemize}
+    \item \emph{Model bound:} whenever a closed $V\subseteq D$ is cut out over $K\ni\xi$ with $\deg_{\mathrm{fg}}(K)\le D_K$ in degree $\le\delta$, for every integer $e\ge 1$, $|\Opt(V)|\le T_N(\kappa_s,\delta,e)D_K^{1/e}$, and every $W\in\Opt(V)$ satisfies $\comp(\langle W\rangle_{\mathrm{sp}})\le(T_N(\kappa_s,\delta,1)D_K)^{\kappa_s}$;
+    \item \emph{Optimal heights:} whenever a $\Gamma$-closed $V\subseteq D$ is cut out over integers of size $\le b$, $|\Opt(V)|\le c_s(b)$, each $W\in\Opt(V)$ is cut out over integers of size $\le c_s(b)$, and whenever $\dim W=0$, every $x\in\cone_\Theta(W)$ and all $1\le i,j\le r$ \textup{(}$x_j\ne 0$\textup{)} satisfy that $x_i/x_j\in\bQ$ is a root of a nonzero integer polynomial of size at most $c_s(b)$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\subsection{Automatic reductivity for modular Lie subalgebras}\label{subsec:reductivity}
+We include a short self-contained proof of the Lie-theoretic reductivity fact needed in Lemma~\ref{lem:cramer} (see~\cite[Proposition~2.2]{GoelPureShimuraAPZ2026} for the general pure Shimura version).
+
+\begin{lemma}[Automatic reductivity]\label{lem:reductivity}
+Let $L$ be an integer Lie lattice of rank $N$ with $J_0\in\cP(L)$, and let $U\le L_\Q$ be any $\Q$-Lie subalgebra such that $D_U=D(L,J_0)\cap U_\R\ne\emptyset$. Then $U_\Q$ is reductive, and its derived subalgebra $[U,U]$ is semisimple over $\Q$.
+\end{lemma}
+
+\begin{proof}
+Pick $J'\in D_U\subseteq U_\R$. By~\eqref{eq:period-domain}, $\theta_{J'}:=I_N+2\ad_L(J')^2$ is a Cartan involution of $L_\R$ ($\theta_{J'}^2=I_N$, order dividing~$2$, since $\ad_L(J')$ is a derivation with eigenvalues in $\{0,\pm i\}$), and $B_{\theta_{J'}}(u,v):=-u^\top\kappa_L\theta_{J'}v$ is a symmetric positive definite inner product on $L_\R$. Since $J'\in U_\R$, both $\ad_L(J')$ and $\theta_{J'}$ stabilize $U_\R$. For any $x\in L_\R$ with $\theta_{J'}(x)=\varepsilon x$ ($\varepsilon\in\{\pm 1\}$) and all $u,v\in L_\R$, skew-symmetry of $\ad_L(x)$ with respect to $\kappa_L$ gives
+\[
+  B_{\theta_{J'}}(\ad_L(x)u,v)
+  =-\kappa_L([x,u],\theta_{J'}v)
+  =\kappa_L(u,[x,\theta_{J'}v])
+  =\varepsilon\,\kappa_L(u,\theta_{J'}[x,v])
+  =-\varepsilon\,B_{\theta_{J'}}(u,\ad_L(x)v),
+\]
+so $\ad_L(x)$ is skew-adjoint ($\varepsilon=+1$) or self-adjoint ($\varepsilon=-1$) for $B_{\theta_{J'}}$ and hence diagonalizable over $\C$; the same holds for its restriction $\ad_{U_\R}(x)$. Let $\mathfrak{n}$ and $\mathfrak{r}$ be the nilradical and solvable radical of $U_\R$. Being characteristic ideals of $U_\R$, both are $\theta_{J'}$-stable, so $\mathfrak{n}=\mathfrak{n}_+\oplus\mathfrak{n}_-$ and $\mathfrak{r}=\mathfrak{r}_+\oplus\mathfrak{r}_-$. For every $x\in\mathfrak{n}_\pm$, $\ad_{U_\R}(x)$ is simultaneously nilpotent and diagonalizable over $\C$, hence zero; thus $\mathfrak{n}\subseteq\mathfrak{z}(U_\R)$. Since $[\mathfrak{r},\mathfrak{r}]\subseteq\mathfrak{n}\subseteq\mathfrak{z}(U_\R)$, every $y\in\mathfrak{r}_\pm$ satisfies $\ad_{U_\R}(y)^3=0$ on $U_\R$ and is diagonalizable over $\C$, hence $\ad_{U_\R}(y)=0$. Therefore $\mathfrak{r}=\mathfrak{z}(U_\R)$, proving $U_\R$ and $U_\Q$ are reductive, and $[U,U]$ is semisimple over $\Q$.
+\end{proof}
+
+\section{Explicit Level-3 Segre Cusp-Form Model of \texorpdfstring{$Y(3)^n$}{Y(3)\^{}n}}\label{sec:model}
+
+\subsection{The rank-\texorpdfstring{$3n$}{3n} modular Lie lattice \texorpdfstring{$L_n=\sltwo(\Z)^{\oplus n}$}{L\_n = sl\_2(Z)\^{}n}}\label{subsec:lattice}
+For each integer $n\ge 1$, let $L_1=\sltwo(\Z)$ with ordered $\Z$-basis $(e_0,e_1,e_2)=(H,E,F)$, where
+\begin{equation}\label{eq:HEF}
+  H=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+  E=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+  F=\begin{pmatrix}0&0\\1&0\end{pmatrix},
+\end{equation}
+and let $L_n=L_1^{\oplus n}$ denote the direct-sum Lie lattice of rank~$3n$ with base point $J_{0,n}=(J_0,\dots,J_0)\in\R^{3n}$, where $J_0=\frac{1}{2}(F-E)=(0,-\frac{1}{2},\frac{1}{2})$. We set $\Gamma_n:=\Ad(\SL_2(\Z))^n\le\GL_{3n}(\Z)$, and we recall $s_n=\max(3^n,n!,3n,3)$ and $s'_n=\max(3n,12^n n!)$ from~\eqref{eq:params}.
+
+\begin{lemma}[Modular Lie lattice, period domain, and level-$3$ subgroup]\label{lem:lattice}
+For every integer $n\ge 1$:
+\begin{enumerate}
+  \item $L_n$ is an $s_n$-small integer Lie lattice of rank $3n$ \textup{(}structure constants bounded in absolute value by~$2$\textup{)}, with block-diagonal Killing matrix $K_n=\operatorname{diag}(K_1,\dots,K_1)$ where $K_1=\left(\begin{smallmatrix}8&0&0\\0&0&4\\0&4&0\end{smallmatrix}\right)$.
+  \item $J_{0,n}\in\cP(L_n)$, $d(L_n,J_{0,n})=n$, and the map $\tau=(\tau_1,\dots,\tau_n)\mapsto J(\tau)=(J(\tau_1),\dots,J(\tau_n))$ with
+  \begin{equation}\label{eq:Jtau}
+    J(x+iy):=\frac{x}{2y}H-\frac{x^2+y^2}{2y}E+\frac{1}{2y}F
+    =\frac{1}{2y}\begin{pmatrix}x&-(x^2+y^2)\\1&-x\end{pmatrix}
+  \end{equation}
+  is an $\SL_2(\R)^n$-equivariant real-analytic diffeomorphism $\HH^n\xrightarrow{\sim}D(L_n,J_{0,n})$.
+  \item The block-diagonal $3n\times n$ matrix $B_{\mathrm{hol}}(\tau)=\operatorname{diag}(B_{\mathrm{hol}}(\tau_1),\dots,B_{\mathrm{hol}}(\tau_n))$, where $B_{\mathrm{hol}}(\tau_m)=(-\tau_m,\tau_m^2,-1)^\top=\left(\begin{smallmatrix}-\tau_m&\tau_m^2\\-1&\tau_m\end{smallmatrix}\right)$, is a frame matrix at $J(\tau)$, transforms under $\gamma=(\gamma_1,\dots,\gamma_n)\in\SL_2(\R)^n$ with $\gamma_m=\left(\begin{smallmatrix}a_m&b_m\\c_m&d_m\end{smallmatrix}\right)$ by
+  \begin{equation}\label{eq:frame-trans}
+    \Ad(\gamma)\,B_{\mathrm{hol}}(\tau)
+    =B_{\mathrm{hol}}(\gamma\cdot\tau)\,\operatorname{diag}\!\bigl((c_1\tau_1+d_1)^2,\dots,(c_n\tau_n+d_n)^2\bigr),
+  \end{equation}
+  and satisfies the exact Hermitian Killing-norm identity
+  \begin{equation}\label{eq:killing-norm}
+    B_{\mathrm{hol}}(\tau)^\dagger K_n B_{\mathrm{hol}}(\tau)
+    =\operatorname{diag}\!\bigl(16(\operatorname{Im}\tau_1)^2,\dots,16(\operatorname{Im}\tau_n)^2\bigr).
+  \end{equation}
+  \item The full automorphism group is $\Aut(L_n,J_{0,n})=\Ad(\SL_2(\Z))^n\rtimes S_n\cong\PSL_2(\Z)^n\rtimes S_n$. Hence $\Gamma_n$ is arithmetic of exact index $n!\le s_n$, and the level-$3$ congruence subgroup satisfies
+  \begin{equation}\label{eq:level3}
+    \Lambda_n:=\Gamma_n\cap\Gamma(L_n,J_{0,n};3)
+    =\Gamma(L_n,J_{0,n};3)
+    =\Ad(\Gamma(3))^n\cong\bG(3)^n,
+  \end{equation}
+  which has exact index $12^n n!\le s'_n$ in $\Aut(L_n,J_{0,n})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The brackets $[H,E]=2E$, $[H,F]=-2F$, $[E,F]=H$ give the adjoint matrices on $L_1$ as
+\[
+  c_0=\begin{pmatrix}0&0&0\\0&2&0\\0&0&-2\end{pmatrix},\qquad
+  c_1=\begin{pmatrix}0&0&1\\-2&0&0\\0&0&0\end{pmatrix},\qquad
+  c_2=\begin{pmatrix}0&-1&0\\0&0&0\\2&0&0\end{pmatrix}.
+\]
+Direct multiplication verifies skew-symmetry, the Jacobi identity, $\max|(c_i)_{j,k}|=2\le s_n$, and Killing traces $\tr(c_0^2)=8$, $\tr(c_1 c_2)=\tr(c_2 c_1)=4$ (all other traces~$0$). Taking the $n$-fold direct sum adds ranks ($3n\le s_n$) and forms block-diagonal adjoint and Killing matrices.
+
+(2) At $J_0=(0,-\frac{1}{2},\frac{1}{2})$ on $L_1$,
+\[
+  \ad(J_0)=\begin{pmatrix}0&-\frac{1}{2}&-\frac{1}{2}\\1&0&0\\1&0&0\end{pmatrix},\qquad
+  \ad(J_0)^2=\begin{pmatrix}-1&0&0\\0&-\frac{1}{2}&-\frac{1}{2}\\0&-\frac{1}{2}&-\frac{1}{2}\end{pmatrix},
+\]
+so $\ad(J_0)^3=-\ad(J_0)$, $\rank\,\ad(J_0)=2$, and $-K_1(I_3+2\ad(J_0)^2)=\operatorname{diag}(8,4,4)\succ 0$. Thus $J_0\in\cP(L_1)$ with $d(L_1,J_0)=1$, giving $J_{0,n}\in\cP(L_n)$ and $d(L_n,J_{0,n})=n$. For any $J=aH+bE+cF\in\sltwo(\R)$, $J^2=(a^2+bc)I_2$ implies $\ad(J)^3=4(a^2+bc)\ad(J)$, and $J=0$ fails $-K_1\succ 0$; hence $\cP(L_1)$ is the two-sheeted hyperboloid $\{a^2+bc=-\frac{1}{4}\}$, whose component through $J_0$ is $\{a^2+bc=-\frac{1}{4},\,c>0\}$. Setting $y=\frac{1}{2c}>0$ and $x=\frac{a}{c}\in\R$ gives $b=-\frac{x^2+y^2}{2y}$, proving $\tau\mapsto J(\tau)$ is a diffeomorphism $\HH\xrightarrow{\sim}D(L_1,J_0)$. With $g_\tau=\left(\begin{smallmatrix}y^{1/2}&xy^{-1/2}\\0&y^{-1/2}\end{smallmatrix}\right)\in\SL_2(\R)$, direct multiplication gives $g_\tau J_0 g_\tau^{-1}=J(\tau)$, establishing $\SL_2(\R)$-equivariance.
+
+(3) On $L_1$, $B_{\mathrm{hol}}(\tau)=\binom{\tau}{1}(-1\;\;\tau)\in\sltwo(\C)$ has rank~$1$ and satisfies
+\[
+  [J(\tau),B_{\mathrm{hol}}(\tau)]
+  =\frac{1}{2y}\begin{pmatrix}|\tau|^2-\tau^2&\tau^2(\tau-\bar\tau)\\-(\tau-\bar\tau)&\tau^2-|\tau|^2\end{pmatrix}
+  =\frac{1}{2y}\begin{pmatrix}-2iy\tau&2iy\tau^2\\-2iy&2iy\tau\end{pmatrix}
+  =i\,B_{\mathrm{hol}}(\tau).
+\]
+For $\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\SL_2(\R)$,
+\[
+  \gamma B_{\mathrm{hol}}(\tau)\gamma^{-1}
+  =\begin{pmatrix}a\tau+b\\c\tau+d\end{pmatrix}\begin{pmatrix}-d-c\tau&b+a\tau\end{pmatrix}
+  =(c\tau+d)^2\begin{pmatrix}\gamma\tau\\1\end{pmatrix}\begin{pmatrix}-1&\gamma\tau\end{pmatrix}
+  =(c\tau+d)^2 B_{\mathrm{hol}}(\gamma\tau),
+\]
+proving~\eqref{eq:frame-trans}. For~\eqref{eq:killing-norm}, in coordinates $(-\tau,\tau^2,-1)^\top$,
+\[
+  B_{\mathrm{hol}}(\tau)^\dagger K_1 B_{\mathrm{hol}}(\tau)
+  =8|\tau|^2-4\overline{\tau^2}-4\tau^2
+  =-4(\tau-\bar\tau)^2
+  =16(\operatorname{Im}\tau)^2.
+\]
+
+(4) Let $\gamma\in\Aut(L_1,J_0)\le\GL_3(\Z)$ be an integral Lie-lattice automorphism. Extending scalars to $\Q$ gives $\gamma_\Q\in\Aut_{\mathrm{Lie}}(\sltwo(\Q))$. Since $\Aut_{\mathrm{Lie}}(\sltwo)=\mathrm{PGL}_2$ over $\Q$ and $H^1(\Q,\mathbb{G}_m)=0$, we have $\Aut_{\mathrm{Lie}}(\sltwo(\Q))=\Ad(\GL_2(\Q))\cong\mathrm{PGL}_2(\Q)$, so $\gamma_\Q=\Ad(g_0)$ for some $g_0\in\GL_2(\Q)$. Clearing denominators and dividing by the integer greatest common divisor yields a unique (up to $\pm 1$) primitive integer matrix $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in M_2(\Z)$ with $\gcd(a,b,c,d)=1$ and $D:=ad-bc\in\Z\setminus\{0\}$ such that $\gamma=\Ad(g)$. In the basis $(H,E,F)$,
+\begin{equation}\label{eq:Adg}
+  \Ad(g)=\frac{1}{D}\begin{pmatrix}ad+bc&-ac&bd\\-2ab&a^2&-b^2\\2cd&-c^2&d^2\end{pmatrix}.
+\end{equation}
+Applying~\eqref{eq:Adg} to $J_0=(0,-\frac{1}{2},\frac{1}{2})^\top$ yields $F$-coordinate $(c^2+d^2)/(2D)$ (with $c^2+d^2>0$ since $D\ne 0$), so preserving the component $\{a'^2+b'c'=-\frac{1}{4},\,c'>0\}\cong\HH$ forces $D>0$. Since $\Ad(g)\in\GL_3(\Z)$,~\eqref{eq:Adg} implies $D$ divides $a^2,b^2,c^2,d^2$, so any prime $p\mid D$ divides $\gcd(a,b,c,d)=1$, forcing $D=1$; hence $\Aut(L_1,J_0)=\Ad(\SL_2(\Z))\cong\PSL_2(\Z)$. For $L_n=L_1^{\oplus n}$, the $n$ simple $\Q$-ideals are uniquely determined, so any $\gamma\in\Aut(L_n,J_{0,n})$ permutes the $n$ summands and acts by $\Ad(\SL_2(\Z))$ on each summand, giving $\Aut(L_n,J_{0,n})=\Gamma_n\rtimes S_n$ and exact index $[\Aut(L_n,J_{0,n}):\Gamma_n]=n!\le s_n$. At $M=3$, any nontrivial permutation in $S_n$ places a zero $3\times 3$ diagonal block and thus fails $\gamma\equiv I_{3n}\pmod 3$; on each block~\eqref{eq:Adg} with $D=1$, $\Ad(g)\equiv I_3\pmod 3$ gives $b^2\equiv c^2\equiv 0\pmod 3$ and $a^2\equiv d^2\equiv ad\equiv 1\pmod 3$, which is equivalent to $g\equiv\pm I_2\pmod 3$, i.e., $\bar g$ lies in the image $\bG(3):=\operatorname{im}(\Gamma(3)\to\PSL_2(\Z))=(\pm\Gamma(3))/\{\pm I_2\}\cong\Gamma(3)$ (note $-I_2\notin\Gamma(3)$). Since $[\PSL_2(\Z):\bG(3)]=[\SL_2(\Z):\pm\Gamma(3)]=|\SL_2(\mathbb{F}_3)|/2=12$,~\eqref{eq:level3} follows.
+\end{proof}
+
+\subsection{The Borwein--Klein level-\texorpdfstring{$3$}{3} Segre cusp-form projective model}\label{subsec:segre}
+An essential requirement of Theorem~\ref{thm:alpoge}(3) on noncompact quotients such as $Y(3)^n$ is the Petersson boundedness condition~\eqref{eq:petersson}: by~\eqref{eq:frame-trans}--\eqref{eq:killing-norm}, a form $f\in\cA_k(L_1,J_0,\Gamma)$ corresponds via $F(\tau):=f(B_{\mathrm{hol}}(\tau))$ to a holomorphic modular form $F$ of classical weight $2k$ satisfying $16^k|F(\tau)|^2(\operatorname{Im}\tau)^{2k}\le C$ on all of $\HH$, which for $k\ge 1$ holds if and only if $F$ is a \emph{cusp form} $F\in S_{2k}(\Gamma)$ (non-cuspidal Eisenstein forms blow up as $\operatorname{Im}\tau\to\infty$).
+
+Recall the classical level-$3$ weight-$1$ modular forms $a,c\in M_1(\Gamma(3))$ together with the auxiliary $\eta$-quotient $b$ (Borwein--Borwein~\cite{BorweinBorwein1991}; Diamond--Shurman~\cite{DiamondShurman2005}), defined by
+\begin{equation}\label{eq:abc}
+  a(\tau):=\sum_{m,r\in\Z} q^{m^2+mr+r^2},\qquad
+  b(\tau):=\frac{\eta(\tau)^3}{\eta(3\tau)},\qquad
+  c(\tau):=3\,\frac{\eta(3\tau)^3}{\eta(\tau)},
+\end{equation}
+where $q=e^{2\pi i\tau}$ and $\eta(\tau)=q^{1/24}\prod_{m=1}^\infty(1-q^m)$. These satisfy the exact Borwein--Klein identities
+\begin{equation}\label{eq:bk-id}
+  a(\tau)^3=b(\tau)^3+c(\tau)^3,\quad
+  E_4(\tau)=a(\tau)\bigl(a(\tau)^3+8c(\tau)^3\bigr),\quad
+  \Delta(\tau)=\eta(\tau)^{24}=\tfrac{1}{27}c(\tau)^3\bigl(a(\tau)^3-c(\tau)^3\bigr)^3,
+\end{equation}
+yielding the exact tetrahedral formula for $j(\tau)$ in terms of the Hauptmodul $t(\tau):=a(\tau)/c(\tau)$,
+\begin{equation}\label{eq:j-t}
+  j(\tau)=\frac{E_4(\tau)^3}{\Delta(\tau)}
+  =\frac{27\,a(\tau)^3\bigl(a(\tau)^3+8c(\tau)^3\bigr)^3}{c(\tau)^3\bigl(a(\tau)^3-c(\tau)^3\bigr)^3}
+  =\frac{27\,t(\tau)^3\bigl(t(\tau)^3+8\bigr)^3}{\bigl(t(\tau)^3-1\bigr)^3}.
+\end{equation}
+Under $T(\tau)=\tau+1$ and $S(\tau)=-1/\tau$, Poisson summation on the $A_2$ lattice shows that $(a,c)^\top$ transforms as a weight-$1$ vector-valued modular form via $M_T=\operatorname{diag}(1,\zeta_3)$ and $M_S=\frac{-i}{\sqrt{3}}\left(\begin{smallmatrix}1&2\\1&-1\end{smallmatrix}\right)$; since $M_S^2=(M_S M_T)^3=-I_2$ and $M_T^3=I_2$, the representation factors through $\SL_2(\mathbb{F}_3)$ of order~$24$ with exact kernel $\Gamma(3)$, so $a,c\in M_1(\Gamma(3))$ have trivial multiplier on all of $\Gamma(3)$. Moreover,
+\begin{equation}\label{eq:C4}
+  C_4(\tau):=c(\tau)\bigl(a(\tau)^3-c(\tau)^3\bigr)=c(\tau)b(\tau)^3=3\,\eta(\tau)^8\in S_4(\Gamma(3))
+\end{equation}
+has trivial multiplier on $\Gamma(3)$, has \emph{no zeros on $\HH$}, and has a simple zero ($3q_3+O(q_3^4)$ in $q_3=e^{2\pi i\tau/3}$) at each of the four cusps of $X(3)$.
+
+\begin{lemma}[Exact level-$3$ Segre cusp-form projective model of $Y(3)^n$ over $\Z$]\label{lem:segre-model}
+For $n=1$, define three weight-$6$ cusp forms on $\Gamma(3)$ by
+\begin{equation}\label{eq:theta1}
+  \theta_0(\tau):=C_4(\tau)\,a(\tau)^2,\qquad
+  \theta_1(\tau):=C_4(\tau)\,a(\tau)c(\tau),\qquad
+  \theta_2(\tau):=C_4(\tau)\,c(\tau)^2\;\in\;S_6(\Gamma(3)).
+\end{equation}
+For any $n\ge 1$, index $\{1,\dots,3^n\}$ by $\alpha=(\alpha_1,\dots,\alpha_n)\in\{0,1,2\}^n$. Define $\Theta_\alpha:\cF(D(L_n,J_{0,n}))\to\C$ by writing every frame $B$ at $J(\tau)$ uniquely as $B=B_{\mathrm{hol}}(\tau)g$ \textup{(}$g\in\GL_n(\C)$\textup{)} and setting
+\begin{equation}\label{eq:Theta-def}
+  \Theta_\alpha\bigl(B_{\mathrm{hol}}(\tau)g\bigr):=(\det g)^{-3}\prod_{m=1}^n \theta_{\alpha_m}(\tau_m).
+\end{equation}
+Then for $s_n=\max(3^n,n!,3n,3)$, $M=3$, and $\zeta=1$, the tuple $\Theta=(\Theta_\alpha)_{\alpha\in\{0,1,2\}^n}$ is a projective model of size $s_n$ over $\zeta=1$ for $(L_n,J_{0,n},\Lambda_n)$ in the exact sense of Theorem~\ref{thm:alpoge}(3).
+\end{lemma}
+
+\begin{proof}
+We verify all six properties of \texttt{ProjectiveModel} (Appendix~\ref{app:lean}) for $\Lambda_n=\Ad(\Gamma(3))^n$:
+\begin{enumerate}
+  \item \emph{\textup{(\texttt{card})} and \textup{(\texttt{alg})}:} The coordinate count is $r=3^n\le s_n$. For $\zeta=1$, the polynomial $P(T)=T-1\in\Z[T]$ is nonzero of size $1\le s_n$ and vanishes at $\zeta=1$.
+  \item \emph{Automorphic cusp forms of canonical weight $k=3\le s_n$:} Each $\Theta_\alpha$ is holomorphic on $\cF(D)$ (since $g=g(B)$ varies holomorphically with $B$ and $\theta_{\alpha_m}$ is holomorphic on $\HH$) and satisfies the weight-$3$ law by~\eqref{eq:Theta-def}. For $\gamma=(\gamma_1,\dots,\gamma_n)\in\bG(3)^n$,~\eqref{eq:frame-trans} introduces $(\det)^{-3}=\prod_{m=1}^n(c_m\tau_m+d_m)^{-6}$, cancelling the weight-$6$ automorphy factors of $\theta_{\alpha_m}\in S_6(\Gamma(3))$. For~\eqref{eq:petersson},~\eqref{eq:killing-norm} gives
+  \[
+    \bigl|\Theta_\alpha(B_{\mathrm{hol}}(\tau)g)\bigr|^2\cdot\bigl|\det\bigl((B_{\mathrm{hol}}(\tau)g)^\dagger K_n(B_{\mathrm{hol}}(\tau)g)\bigr)\bigr|^3
+    =\prod_{m=1}^n\Bigl(16^3|\theta_{\alpha_m}(\tau_m)|^2(\operatorname{Im}\tau_m)^6\Bigr).
+  \]
+  Because each $\theta_r\in S_6(\Gamma(3))$ decays as $O(e^{-2\pi\operatorname{Im}\tau/3})$ at all four cusps of $X(3)$, the continuous $\bG(3)$-invariant function $|\theta_r(\tau)|^2(\operatorname{Im}\tau)^6$ vanishes at every cusp of the compact Riemann surface $X(3)$ and is therefore globally bounded on $\HH$ by some $C_0<\infty$; hence the product is bounded by $(16^3 C_0)^n$.
+  \item \emph{\textup{(\texttt{ne})}:} Both $C_4(\tau)=3\eta(\tau)^8$ and $c(\tau)=3\eta(3\tau)^3/\eta(\tau)$ are nowhere vanishing on $\HH$, so $\theta_2(\tau)=27\eta(\tau)^6\eta(3\tau)^6\ne 0$ for all $\tau\in\HH$. Thus $\Theta_{(2,\dots,2)}(B_{\mathrm{hol}}(\tau))=\prod_{m=1}^n\theta_2(\tau_m)\ne 0$ everywhere on $\HH^n$, proving $0\notin\cone_\Theta(D)$.
+  \item \emph{\textup{(\texttt{sep})}:} Since $X(3)$ has genus~$0$, no elliptic points, and $4$ regular cusps, the valence formula gives $\sum_{P\in X(3)}\operatorname{ord}_P(c)=\frac{1}{12}[\PSL_2(\Z):\bG(3)]=1$. Because $c(\tau)=3q_3+O(q_3^4)$ vanishes to order~$1$ at $\infty$, $c$ has no other zeros on $X(3)$, so $t=a/c:X(3)\xrightarrow{\sim}\PP^1$ is an isomorphism mapping the four cusps onto $\{\infty,1,\zeta_3,\zeta_3^2\}$ (the roots of $v(u^3-v^3)=0$ in homogeneous coordinates $[u:v]=[a:c]$). Since the Segre embedding $(\PP^2)^n\hookrightarrow\PP^{3^n-1}$ is injective and $t(\tau_m)=\theta_1(\tau_m)/\theta_2(\tau_m)$, equality $\cone_\Theta(\{J(\tau)\})=\cone_\Theta(\{J(\tau')\})$ forces $t(\tau_m)=t(\tau'_m)$ for all $m$, hence $\tau'_m=\gamma_m\tau_m$ for some $\gamma_m\in\bG(3)$ and $J(\tau')=\Ad(\gamma)J(\tau)$ with $\gamma\in\Lambda_n$.
+  \item \emph{\textup{(\texttt{eqn})}:} Define homogeneous quadratic integer polynomials in $X=(X_\alpha)_{\alpha\in\{0,1,2\}^n}$ by
+  \begin{equation}\label{eq:segre-eqns}
+    \cE:=\Bigl\{X_\alpha X_\beta - X_{\alpha'}X_{\beta'}:\forall m\in\{1,\dots,n\},\;\alpha_m+\beta_m=\alpha'_m+\beta'_m\Bigr\},
+    \qquad
+    \cX:=\bigl\{Q_1(X)\bigr\},
+  \end{equation}
+  where
+  \begin{equation}\label{eq:Q1}
+    Q_1(X):=\sum_{\varepsilon\in\{0,1\}^n}(-1)^{|\varepsilon|}X_{\alpha(\varepsilon)}X_{\beta(\varepsilon)},
+    \qquad
+    \bigl(\alpha(\varepsilon)_m,\beta(\varepsilon)_m\bigr):=
+    \begin{cases}(0,1)&\text{if }\varepsilon_m=0,\\(2,2)&\text{if }\varepsilon_m=1.\end{cases}
+  \end{equation}
+  All $2^n$ unordered monomials $X_{\alpha(\varepsilon)}X_{\beta(\varepsilon)}$ in $Q_1(X)$ are distinct (if $\varepsilon_m\ne\varepsilon'_m$, then $\{0,1\}\ne\{2,2\}$ in slot~$m$), so every polynomial in $\cE\cup\cX$ has total degree~$2$ and coefficients in $\{-1,0,1\}$, hence size at most $2\le s_n$. On $\cone_\Theta(D)$, every $x_\alpha=s\prod_{m=1}^n\theta_{\alpha_m}(\tau_m)$ trivially satisfies $\cE$ (since $\theta_0\theta_2=\theta_1^2$), and
+  \begin{align}\label{eq:Q1-val}
+    Q_1(\Theta(\tau))
+    &=\prod_{m=1}^n\bigl(\theta_0(\tau_m)\theta_1(\tau_m)-\theta_2(\tau_m)^2\bigr)\nonumber\\
+    &=\prod_{m=1}^n\Bigl(C_4(\tau_m)^2\,c(\tau_m)\bigl(a(\tau_m)^3-c(\tau_m)^3\bigr)\Bigr)
+    =\prod_{m=1}^n C_4(\tau_m)^3\ne 0.
+  \end{align}
+  Conversely, suppose $x\in\C^{3^n}$ vanishes on $\cE$ and satisfies $Q_1(x)\ne 0$. Then $x\ne 0$. The equations in $\cE$ swapping single coordinates between $\alpha$ and $\beta$ cut out the rank-$1$ Segre locus, so $x_\alpha=\prod_{m=1}^n v^{(m)}_{\alpha_m}$ for nonzero vectors $v^{(m)}=(v^{(m)}_0,v^{(m)}_1,v^{(m)}_2)\in\C^3\setminus\{0\}$. Fixing for each $m$ indices $\gamma_k$ ($k\ne m$) with $v^{(k)}_{\gamma_k}\ne 0$, the relation with $\alpha_m=0,\beta_m=2,\alpha'_m=\beta'_m=1$ forces $v^{(m)}_0 v^{(m)}_2=(v^{(m)}_1)^2$, so $v^{(m)}=\lambda_m(u_m^2,u_m w_m,w_m^2)$ for some $(u_m,w_m)\in\C^2\setminus\{0\}$. Then $0\ne Q_1(x)=\prod_{m=1}^n\lambda_m^2 w_m(u_m^3-w_m^3)$ forces $[u_m:w_m]\notin\{\infty,1,\zeta_3,\zeta_3^2\}$ for every $m$. Since $t=a/c:X(3)\xrightarrow{\sim}\PP^1$ sends the cusps onto $\{\infty,1,\zeta_3,\zeta_3^2\}$, there exists $\tau=(\tau_1,\dots,\tau_n)\in\HH^n$ with $[a(\tau_m):c(\tau_m)]=[u_m:w_m]$ for all $m$, and scaling by a nonzero $s\in\C^\times$ places $x$ in $\cone_\Theta(\{J(\tau)\})$.
+  \item \emph{\textup{(\texttt{form})}:} For $j=0$, any $f\in\cA_0(L_n,J_{0,n},\Lambda_n)$ descends to a bounded holomorphic function on $Y(3)^n$ and extends by Riemann's removable singularity theorem to a holomorphic function on the compact manifold $X(3)^n$, hence is constant $f\equiv c_0$ (take $e=0$, $Q=1$, $P=c_0$). Now let $j\ge 1$ and $f\in\cA_{3j}(L_n,J_{0,n},\Lambda_n)$, and put $F(\tau):=f(B_{\mathrm{hol}}(\tau))$. Holding any $n-1$ variables fixed, $F$ lies in $S_{6j}(\Gamma(3))\subset M_{6j}(\Gamma(3))$. By the standard dimension formula for torsion-free $\Gamma(3)$ (genus~$0$, $4$ regular cusps;~\cite[Theorem~3.5.1]{DiamondShurman2005}), $\dim_\C M_{6j}(\Gamma(3))=6j+1$, so the $6j+1$ linearly independent monomials $\{a^{6j-r}c^r:0\le r\le 6j\}$ form a basis $\{e_0,\dots,e_{6j}\}$ of $M_{6j}(\Gamma(3))$. Choosing $z_0,\dots,z_{6j}\in\HH$ with $\det(e_r(z_s))_{0\le r,s\le 6j}\ne 0$, writing $F(\tau_1,\dots,\tau_{n-1},\tau_n)=\sum_{r=0}^{6j}h_r(\tau_1,\dots,\tau_{n-1})e_r(\tau_n)$ expresses each $h_r$ as a constant linear combination of $F(\cdot,z_s)$, which remains in $S_{6j}(\Gamma(3))$ in each remaining variable. Induction on $n$ gives $F(\tau)\in\bigotimes_{m=1}^n\C[a(\tau_m),c(\tau_m)]_{6j}$. Because $6j$ is even, every monomial $a(\tau_m)^{6j-r}c(\tau_m)^r$ is a degree-$3j$ monomial in $(a(\tau_m)^2,a(\tau_m)c(\tau_m),c(\tau_m)^2)$, which equals $C_4(\tau_m)^{-1}(\theta_0(\tau_m),\theta_1(\tau_m),\theta_2(\tau_m))$. Multiplying $F(\tau)$ by $\prod_{m=1}^n C_4(\tau_m)^{3j}=Q_1(\Theta(\tau))^j$ (via~\eqref{eq:Q1-val}) yields a homogeneous polynomial $P(X)$ of degree $3j=2j+j$ in the Segre coordinates~$X$. Setting $e:=2j$ and $Q(X):=Q_1(X)^j$ (homogeneous of degree $e$), we have $Q(x)\ne 0$ for \emph{every} $x\in\cone_\Theta(D)$ by~\eqref{eq:Q1-val} and
+  \begin{align*}
+    f(B_{\mathrm{hol}}(\tau)g)\,Q(\Theta(B_{\mathrm{hol}}(\tau)g))
+    &=(\det g)^{-3j}F(\tau)\cdot(\det g)^{-6j}Q_1(\Theta(\tau))^j\\
+    &=(\det g)^{-9j}P(\Theta(\tau))
+    =P(\Theta(B_{\mathrm{hol}}(\tau)g))
+  \end{align*}
+  on all of $\cF(D)$.
+\end{enumerate}
+This completes the proof.
+\end{proof}
+
+\subsection{Exact degree-\texorpdfstring{$6$}{6} Segre representation of \texorpdfstring{$j(\tau_m)$}{j(tau\_m)}}\label{subsec:j-segre}
+We now pull polynomial equations on $Y(1)^n\cong\AAsp^n_\C$ back to the Segre cone $\cone_\Theta(D)$ with completely explicit degree, weight, and integer-coefficient control. Figure~\ref{fig:pipeline} illustrates the full geometric and algebraic pipeline from $\HH^n$ through the level-$3$ Segre model to explicit discriminant and isogeny bounds.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=1.0cm, y=1.0cm]
+  \tikzset{
+    mnode/.style={draw=black!75, fill=white, rounded corners=2pt, line width=0.65pt, inner sep=4.5pt, text width=6.15cm, align=flush center},
+    gnode/.style={draw=green!40!black, fill=green!9, rounded corners=2pt, line width=0.8pt, inner sep=4.5pt, text width=6.65cm, align=flush center},
+    bnode/.style={draw=blue!55!black, fill=blue!6, rounded corners=2pt, line width=0.75pt, inner sep=4.5pt, text width=6.15cm, align=flush center},
+    arr/.style={-{Latex[length=2.2mm, width=1.6mm]}, line width=0.95pt, black!80}
+  }
+  \node[bnode] (Y3) at (0, 3.35)
+    {\textbf{Period Domain $\HH^n \to$ Level-$3$ $Y(3)^n$}\\[2pt]
+     {\tiny $L_n = \sltwo(\Z)^{\oplus n}$, frame $B_{\mathrm{hol}}(\tau)$, $\Lambda_n = \bG(3)^n$}\\
+     {\tiny index $12^n n!$, $t(\tau_m) = a/c : X(3) \xrightarrow{\sim} \PP^1$ (Lem.~\ref{lem:lattice})}};
+  \node[gnode] (P3) at (9.05, 3.35)
+    {\textbf{Segre Cusp-Form Cone in $\PP^{3^n - 1}$}\\[2pt]
+     {\tiny $\Theta_\alpha = (\det g)^{-3}\prod_m \theta_{\alpha_m}(\tau_m)$, $\theta_r = C_4 a^{2-r} c^r \in S_6(\Gamma(3))$}\\
+     {\tiny $Q_1(\Theta) = \prod_m C_4^3 \ne 0$; all $6$ \texttt{ProjectiveModel} props.\ (Lem.~\ref{lem:segre-model})}};
+  \node[mnode] (Y1) at (0, 0)
+    {\textbf{Modular Product $Y(1)^n \cong \AAsp^n_{\C}$}\\[2pt]
+     {\tiny $V = \{P(j_1,\dots,j_n) = 0\}$, $\deg P \le d$}\\
+     {\tiny Pullback $\widetilde{P}(X)$: $\deg \le 6nd$, wt.\ $\le 18nd$, size $b'=(3^{10}b)^{nb+2}$}};
+  \node[gnode] (Cram) at (9.05, 0)
+    {\textbf{Cram\'er / SNF Arithmetic Output}\\[2pt]
+     {\tiny \texttt{ComplexityAtMost} $\omega \implies |\Delta_m| \le 4\omega^2,\; N_{m,m'} \le 6\omega^3$ (Lem.~\ref{lem:cramer})}\\
+     {\tiny SNF indep.\ of $1, j(g_i\tau) \implies$ exact $W_+$ bound $\Delta_{\mathrm{sum}}$ (Lem.~\ref{lem:snf-indep})}};
+  \draw[arr] (Y3.east) -- node[above, font=\tiny] {$\Theta$ (wt.\ $6$)} node[below, font=\tiny] {over $\Z$} (P3.west);
+  \draw[arr] (Y3.south) -- node[left, font=\tiny, align=right] {finite $\pi$\\deg $12^n$} (Y1.north);
+  \draw[arr, blue!55!black] (P3.south west) -- node[fill=white, inner sep=1.5pt, font=\tiny, text=blue!55!black, align=center] {$j(\tau_m) = N_1/D_1$\\($\deg 6$, Lemma~\ref{lem:j-segre})} (Y1.north east);
+  \draw[arr, green!38!black, line width=1.1pt] (P3.south) -- node[right, font=\tiny, text=green!32!black, align=left] {Thm.~\ref{thm:alpoge}(3)\\\cite{Alpoge2026}} (Cram.north);
+  \draw[arr, densely dashed, black!65] (Y1.east) -- node[above, font=\tiny] {optimal $W \subseteq V$} (Cram.west);
+\end{tikzpicture}
+\caption{Geometric and arithmetic pipeline of Sections~\ref{sec:model}--\ref{sec:proofs} (based on Theorem~\ref{thm:alpoge}). Weight-$6$ Borwein--Klein cusp forms $\theta_r = C_4 a^{2-r} c^r$ ($C_4 = 3\eta^8$) embed the level-$3$ modular product $Y(3)^n$ into $\PP^{3^n-1}$ over $\Z$ satisfying every property of \texttt{ProjectiveModel} (including Petersson cusp decay). Each $j$-coordinate lifts to an explicit degree-$6$ homogeneous ratio $N_1/D_1$, converting polynomial relations on $Y(1)^n$ into bounded-degree/bounded-size cuts on the Segre cone; applying Theorem~\ref{thm:alpoge}(3) and Cram\'er/SNF transfer yields explicit CM discriminants $|\Delta(\tau_m)| \le 4\omega^2$, cyclic isogeny degrees $N_{m,m'} \le 6\omega^3$, and $\bQ$ Weil heights for $0$-dimensional optimal points (over $\bQ$).}
+\label{fig:pipeline}
+\end{figure}
+
+\begin{lemma}[Degree-$6$ Segre pullback of $j$-polynomials]\label{lem:j-segre}
+For each $m\in\{1,\dots,n\}$ and $r\in\{0,1,2\}$, write $X^{(m)}_r:=X_{(2,\dots,2,r,2,\dots,2)}$ \textup{(}with $r$ in slot $m$ and $2$ in all other slots\textup{)}. Define homogeneous degree-$6$ integer polynomials in three variables by
+\begin{equation}\label{eq:N1D1}
+  N_1(u_0,u_1,u_2):=27\bigl(u_0^6+24u_0^4 u_1 u_2+192 u_0^3 u_2^3+512 u_0 u_1 u_2^4\bigr),\qquad
+  D_1(u_0,u_1,u_2):=(u_0 u_1 - u_2^2)^3.
+\end{equation}
+Then:
+\begin{enumerate}
+  \item For every $x=s\Theta(B_{\mathrm{hol}}(\tau))\in\cone_\Theta(D)$ and every $m\in\{1,\dots,n\}$, $D_1(X^{(m)}_0,X^{(m)}_1,X^{(m)}_2)\ne 0$ and
+  \begin{equation}\label{eq:j-pullback}
+    j(\tau_m)=\frac{N_1(X^{(m)}_0,X^{(m)}_1,X^{(m)}_2)}{D_1(X^{(m)}_0,X^{(m)}_1,X^{(m)}_2)}
+    =\frac{27 v_m^3(v_m^3+8)^3}{(v_m^3-1)^3},\qquad
+    v_m:=\frac{X^{(m)}_1}{X^{(m)}_2}=t(\tau_m).
+  \end{equation}
+  \item If $V\subset Y(1)^n$ is cut out by polynomials $P\in\cG_0\subset K[j_1,\dots,j_n]$ of total degree at most~$d$ over a subfield $K\subset\C$, then clearing denominators via
+  \[
+    \widetilde{P}(X):=\Bigl(\prod_{m=1}^n D_1(X^{(m)})^{d_m}\Bigr)\,P\!\left(\frac{N_1(X^{(1)})}{D_1(X^{(1)})},\dots,\frac{N_1(X^{(n)})}{D_1(X^{(n)})}\right)
+    \qquad(d_m:=\deg_{j_m}P\le d)
+  \]
+  yields homogeneous polynomials over $K$ of total degree at most $6nd$ cutting out $V$ over $K$ relative to $\Theta$, cutting out $V$ on $(L_n,J_{0,n},\Lambda_n)$ in canonical weight at most $18nd$, and showing that $V$ is closed for $(L_n,J_{0,n},\Gamma_n)$ \textup{(}cut out by $\Gamma_n$-invariant cusp forms in $\cA_{6(d+1)}(L_n,J_{0,n},\Gamma_n)$\textup{)}.
+  \item If moreover $V$ is defined over $\Q(\eta)$ where $\eta\in\bQ$ has integer defining polynomial of size at most~$b$ and every $P\in\cG_0$ has total degree at most $d\le b$ with coefficients given by integer polynomials in $\eta$ of size at most~$b$, then $\{\widetilde{P}\}$ cuts out $V$ over integers of size at most $b':=(3^{10}b)^{nb+2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $\theta_2(\tau_k)=27\eta(\tau_k)^6\eta(3\tau_k)^6\ne 0$ on $\HH$, the factor $\lambda_m:=s\prod_{k\ne m}\theta_2(\tau_k)$ is nowhere zero on $\cone_\Theta(D)$, and $X^{(m)}_r=\lambda_m\theta_r(\tau_m)$. By homogeneity of degree~$6$, $\lambda_m^6$ cancels; using~\eqref{eq:theta1} and~\eqref{eq:C4},
+\begin{align*}
+  N_1(\theta(\tau_m))&=27 C_4(\tau_m)^6 a(\tau_m)^3\bigl(a(\tau_m)^3+8c(\tau_m)^3\bigr)^3,\\
+  D_1(\theta(\tau_m))&=C_4(\tau_m)^9=C_4(\tau_m)^6 c(\tau_m)^3\bigl(a(\tau_m)^3-c(\tau_m)^3\bigr)^3\ne 0,
+\end{align*}
+so~\eqref{eq:j-t} gives $N_1/D_1=j(\tau_m)$. Dividing numerator and denominator by $(X^{(m)}_2)^6$ and noting $X^{(m)}_0/X^{(m)}_2=(X^{(m)}_1/X^{(m)}_2)^2=v_m^2$ yields the second equality of~\eqref{eq:j-pullback}.
+
+(2) Because $D_1(X^{(m)})\ne 0$ everywhere on $\cone_\Theta(D)$, $\widetilde{P}(x)=0\iff P(j(\tau_1),\dots,j(\tau_n))=0$. Its total degree in $X$ is $6\sum_{m=1}^n d_m\le 6nd$. Evaluating $\widetilde{P}$ at $\Theta(B)$ produces an automorphic form in $\cA_{3\deg\widetilde{P}}(L_n,J_{0,n},\Lambda_n)$ of canonical weight at most $18nd$. Moreover, for each $P\in\cG_0$ of total degree $\le d$, since $j(\tau_m)=E_4(\tau_m)^3/\Delta(\tau_m)$ with $\Delta(\tau_m)=\eta(\tau_m)^{24}\in S_{12}(\SL_2(\Z))$ nowhere vanishing on $\HH$, multiplying $P(j(\tau_1),\dots,j(\tau_n))$ by $\prod_{m=1}^n\Delta(\tau_m)^{d+1}$ produces a linear combination of products $\prod_{m=1}^n E_4(\tau_m)^{3e_m}\Delta(\tau_m)^{d+1-e_m}$ with $d+1-e_m\ge 1$ in every coordinate---hence a genuine $\Gamma_n$-invariant cusp form in $\cA_{6(d+1)}(L_n,J_{0,n},\Gamma_n)$ satisfying Petersson boundedness~\eqref{eq:petersson} with the exact same zero locus as $P$. Thus $V$ is closed for $(L_n,J_{0,n},\Gamma_n)$ (as required by \texttt{ModelBound} and \texttt{OptimalHeights} in Theorem~\ref{thm:alpoge}(3)).
+
+(3) The $\ell_1$-norm of $N_1$ is $27(1+24+192+512)=27\cdot 729=3^9$, and the $\ell_1$-norm of $D_1=(u_0 u_1-u_2^2)^3$ is $8<3^9$. Each $P\in\cG_0$ has at most $\binom{d+n}{n}\le(b+1)^n$ monomials in $(j_1,\dots,j_n)$, each multiplied by a product of at most $\sum d_m\le nb$ factors from $\{N_1,D_1\}$ and a coefficient polynomial in $\eta$ of $\ell_1$-norm at most $b(b+1)$. Hence $\deg_{(\eta,X)}\widetilde{P}\le 6nb+b\le b'$ and every integer coefficient has absolute value at most $(b+1)^n\cdot b(b+1)\cdot(3^9)^{nb}\le(3^{10}b)^{nb+2}=b'$.
+\end{proof}
+
+\section{Complexity Transfer, Hecke Independence, and Proofs of Main Theorems}\label{sec:proofs}
+
+\subsection{Cram\'er/primitive-denominator complexity dictionary}\label{subsec:cramer}
+We now convert abstract Lie-subalgebra complexity $\omega$ on $(L_n,J_{0,n},\Gamma_n)$ directly into explicit CM discriminants and minimal cyclic isogeny degrees.
+
+\begin{lemma}[Cram\'er/primitive-denominator dictionary on $Y(1)^n$]\label{lem:cramer}
+Let $S\subset Y(1)^n$ be a special subvariety for $(L_n,J_{0,n},\Gamma_n)$ of complexity at most $\omega\ge 1$. Then $S$ is a classical special subvariety of $Y(1)^n$, i.e., an irreducible component of the locus cut out by:
+\begin{enumerate}
+  \item a set of CM coordinates $m\in I_{\mathrm{CM}}\subseteq\{1,\dots,n\}$ where $j(\tau_m)=j(\tau_m^{(0)})$ is fixed to a singular modulus whose endomorphism discriminant $\Delta(\tau_m^{(0)})<0$ satisfies
+  \begin{equation}\label{eq:cramer-disc}
+    |\Delta(\tau_m^{(0)})|\le 4\omega^2;
+  \end{equation}
+  \item a partition of the remaining coordinates $I_{\mathrm{nc}}=\{1,\dots,n\}\setminus I_{\mathrm{CM}}$ into blocks $B_1\sqcup\dots\sqcup B_r$, such that for every pair $m,m'$ in the same block $B_q$, $\Phi_{N_{m,m'}}(j(\tau_m),j(\tau_{m'}))=0$ for a cyclic isogeny degree $N_{m,m'}\ge 1$ satisfying
+  \begin{equation}\label{eq:cramer-isog}
+    N_{m,m'}\le 3\sqrt{3}\,\omega^3 < 6\omega^3.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By definition of complexity $\le\omega$, there exists $A\subset\Z^{3n}$ with $\|a\|_\infty\le\omega$ for all $a\in A$ such that $U=\operatorname{span}_\Q(A)\le\sltwo(\Q)^{\oplus n}$ is a $\Q$-Lie subalgebra with $D_U\ne\emptyset$ and $S=\Gamma_n\cdot D_U$. Pick $J=(J(\tau_1),\dots,J(\tau_n))\in D_U$. By Lemma~\ref{lem:reductivity}, $U$ is reductive. For each projection $\pi_m:U\to\sltwo(\Q)$, the image $\pi_m(U)$ is a $\Q$-Lie subalgebra whose real span contains $J(\tau_m)$, which has $\det J(\tau_m)=\frac{1}{4}>0$. Any $2$-dimensional subalgebra of $\sltwo(\Q)$ is a Borel subalgebra and contains only elements of determinant $\le 0$; hence $\dim_\Q\pi_m(U)\in\{1,3\}$ for every~$m$.
+
+\emph{Case 1: $\dim_\Q\pi_m(U)=1$ \textup{(}$m\in I_{\mathrm{CM}}$\textup{)}.} Pick $a\in A$ with nonzero $m$-th projection $v_m=(a_m,b_m,c_m)\in\Z^3\setminus\{0\}$ ($|a_m|,|b_m|,|c_m|\le\omega$). Since $J(\tau_m)\in\R\cdot v_m$, comparing with~\eqref{eq:Jtau} yields $c_m\ne 0$, $\operatorname{Re}\tau_m=a_m/c_m$, and $|\tau_m|^2=-b_m/c_m$, so $\tau_m$ is the unique root in $\HH$ of $c_m\tau_m^2-2a_m\tau_m-b_m=0$. Its discriminant is $D_m=4a_m^2+4b_m c_m<0$, so $b_m c_m<-a_m^2\le 0$. Because $c_m\tau_m$ preserves the lattice $\Z\tau_m+\Z$, the order $\Z[c_m\tau_m]$ of discriminant $D_m$ lies inside $\operatorname{End}(E_{\tau_m})$, so the $\SL_2(\Z)$-invariant endomorphism discriminant $\Delta(\tau_m)$ divides $D_m$ and satisfies
+\[
+  |\Delta(\tau_m)|\le |D_m|=4(-b_m c_m - a_m^2)\le 4|b_m c_m|\le 4\omega^2.
+\]
+
+\emph{Case 2: $\dim_\Q\pi_m(U)=3$ \textup{(}$m\in I_{\mathrm{nc}}$\textup{)}.} Since $U$ is reductive, $[U,U]$ is semisimple and surjects onto $\sltwo(\Q)$ on every $m\in I_{\mathrm{nc}}$ while vanishing on $I_{\mathrm{CM}}$. By Goursat's lemma for simple ideals of $\sltwo(\Q)^{|I_{\mathrm{nc}}|}$, $I_{\mathrm{nc}}$ partitions into blocks $B_1\sqcup\dots\sqcup B_r$ such that for any $m,m'\in B_q$, the projection $U_{m,m'}\le\sltwo(\Q)\oplus\sltwo(\Q)$ is the graph $\{(u,\phi(u)):u\in\sltwo(\Q)\}$ of a $\Q$-Lie isomorphism $\phi$ mapping $J(\tau_m)\mapsto J(\tau_{m'})$. Choose three $(m,m')$-projections $(u_i,v_i)\in\Z^3\times\Z^3$ ($i=1,2,3$) of elements of $A$ with entries bounded by $\omega$ such that $M_u:=[u_1\mid u_2\mid u_3]\in M_3(\Z)$ is invertible, and set $M_v:=[v_1\mid v_2\mid v_3]\in M_3(\Z)$. The matrix $\Phi$ of $\phi$ in the basis $(H,E,F)$ satisfies $(\det M_u)\Phi=M_v\adj(M_u)\in M_3(\Z)$. On the other hand, since $\phi\in\Aut_{\mathrm{Lie}}(\sltwo(\Q))=\Ad(\GL_2(\Q))$ preserves $\HH$, clearing denominators gives $\phi=\Ad(g)$ for a primitive integer matrix $g=\left(\begin{smallmatrix}p&q\\r&s\end{smallmatrix}\right)\in M_2(\Z)$ with $\gcd(p,q,r,s)=1$ and $N:=ps-qr>0$ (by the sign check on~\eqref{eq:Adg} in Lemma~\ref{lem:lattice}(4)), so $\tau_{m'}=g\cdot\tau_m$ and $\Phi_N(j(\tau_m),j(\tau_{m'}))=0$. By~\eqref{eq:Adg}, $N\Phi\in M_3(\Z)$ contains the entries $p^2,-q^2,-r^2,s^2$. Since $\gcd(p^2,q^2,r^2,s^2)=\gcd(p,q,r,s)^2=1$, $N\Phi$ is primitive, so $N$ is the exact reduced denominator of $\Phi$. Because $(\det M_u)\Phi\in M_3(\Z)$, we have $N\mid\det M_u$, and Hadamard's inequality yields
+\[
+  N_{m,m'}=N\le|\det M_u|\le 3\sqrt{3}\,\omega^3 < 6\omega^3.
+\]
+Since $N_{m,m'}$ is $\SL_2(\Z)\times\SL_2(\Z)$-invariant, this holds throughout the $\Gamma_n$-orbit~$S$.
+\end{proof}
+
+\subsection{Smith-normal-form linear independence of Hecke translates}\label{subsec:snf}
+\begin{lemma}[Linear independence of Hecke translates of $j$]\label{lem:snf-indep}
+Let $g_1,\dots,g_k\in M_2(\Z)$ be primitive integer matrices with $\det g_i=N_i\ge 1$ lying in pairwise distinct left $\SL_2(\Z)$-cosets \textup{(}$\SL_2(\Z)g_i\ne\SL_2(\Z)g_{i'}$ for $i\ne i'$\textup{)}. Then the meromorphic functions $1,j(g_1\tau),\dots,j(g_k\tau)$ on $\HH$ are $\C$-linearly independent.
+\end{lemma}
+
+\begin{proof}
+Suppose $\sum_{i=1}^k c_i j(g_i\tau)=c_0$ with not all $c_i$ ($i\ge 1$) zero. Dropping zero terms, pick $i_0$ maximizing $N_{i_0}=\det g_{i_0}$. Since $g_{i_0}$ is primitive, Smith normal form gives $\gamma_1,\gamma_2\in\SL_2(\Z)$ with $\gamma_1 g_{i_0}\gamma_2=\left(\begin{smallmatrix}N_{i_0}&0\\0&1\end{smallmatrix}\right)$. Setting $\tau=\gamma_2 u$ and $q_u=e^{2\pi i u}$,
+\[
+  j(g_{i_0}\gamma_2 u)=j(N_{i_0}u)=q_u^{-N_{i_0}}+744+O(q_u^{N_{i_0}})\qquad(\operatorname{Im}u\to+\infty).
+\]
+For every $i\ne i_0$, Hermite normal form produces $\gamma'_i\in\SL_2(\Z)$ with $\gamma'_i g_i\gamma_2=\left(\begin{smallmatrix}A_i&B_i\\0&D_i\end{smallmatrix}\right)$, where $A_i,D_i\ge 1$, $A_i D_i=N_i\le N_{i_0}$, and $0\le B_i<D_i$, so $j(g_i\gamma_2 u)=e^{-2\pi i B_i/D_i}q_u^{-A_i/D_i}+744+O(q_u^{A_i/D_i})$. Since $A_i/D_i\le A_i D_i=N_i\le N_{i_0}$, equality $A_i/D_i=N_{i_0}$ forces $D_i=1$, $B_i=0$, and $A_i=N_{i_0}$, hence $\gamma'_i g_i\gamma_2=\gamma_1 g_{i_0}\gamma_2$, contradicting $\SL_2(\Z)g_i\ne\SL_2(\Z)g_{i_0}$. Thus $A_i/D_i<N_{i_0}$ for all $i\ne i_0$, so the coefficient of $q_u^{-N_{i_0}}$ in $\sum_{i=1}^k c_i j(g_i\gamma_2 u)-c_0=0$ equals $c_{i_0}\ne 0$, a contradiction.
+\end{proof}
+
+\subsection{Proofs of Theorems~\texorpdfstring{\ref{thm:mzp}}{1.1}, \texorpdfstring{\ref{thm:ao}}{1.2}, and~\texorpdfstring{\ref{thm:heights}}{1.3}}\label{subsec:main-proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mzp}]
+First, when $V$ is irreducible, every maximal atypical subvariety $W$ of $V$ inside $S_V=\langle V\rangle_{\mathrm{sp}}$ is optimal in $V$: by atypicality there is a special $T\subseteq S_V$ with $W$ an irreducible component of $V\cap T$ and $\dim V+\dim T<\dim W+\dim S_V$, so $\delta(W)\le\dim T-\dim W<\dim S_V-\dim V=\delta(V)$. Picking a subvariety $W'\subseteq V$ containing $W$ of minimal defect and, among those, maximal dimension ensures $W'$ is optimal in $V$ with $\delta(W')\le\delta(W)<\delta(V)$, so $T':=\langle W'\rangle_{\mathrm{sp}}\subseteq S_V$ satisfies $\dim V+\dim T'<\dim W'+\dim S_V$, placing $W'$ inside an atypical component of $V\cap T'$; maximality of $W$ forces $W=W'$.
+
+For~(1), apply Theorem~\ref{thm:alpoge}(2) to $(L_n,J_{0,n},\Lambda_n)$ with $s=s'_n$ (Lemma~\ref{lem:lattice}(4)) and $\delta=18nd$ (Lemma~\ref{lem:j-segre}(2)), obtaining $|\Opt_{\Lambda_n}(\widetilde{V})|\le\ack(22,18nd+s'_n+1)$, where $\widetilde{V}=\pi^{-1}(V)$ under the finite quotient $\pi:Y(3)^n\to Y(1)^n$. Because $\pi$ is finite and preserves special subvarieties and Krull dimension, if $W\in\Opt_{\Gamma_n}(V)$ and $\widetilde{W}$ is any irreducible component of $\pi^{-1}(W)$, then any strict inclusion $\widetilde{W}\subsetneq\widetilde{W}'\subseteq\widetilde{V}$ gives $\dim\pi(\widetilde{W}')=\dim\widetilde{W}'>\dim\widetilde{W}=\dim W$, so $W\subsetneq\pi(\widetilde{W}')\subseteq V$ and $\delta(\widetilde{W}')=\delta(\pi(\widetilde{W}'))>\delta(W)=\delta(\widetilde{W})$. Thus $\widetilde{W}\in\Opt_{\Lambda_n}(\widetilde{V})$, and $\widetilde{W}\mapsto\pi(\widetilde{W})$ surjects onto $\Opt_{\Gamma_n}(V)$, establishing~\eqref{eq:unif-count}.
+
+For~(2), apply Theorem~\ref{thm:alpoge}(3) to $(L_n,J_{0,n},M=3,s=s_n,\Gamma=\Gamma_n)$ with the projective model $\Theta$ and $\zeta=1$ of Lemma~\ref{lem:segre-model}. This yields $\xi\in\bQ$ annihilated by a nonzero integer polynomial of degree at most $R_n=A(s_n)$ together with the model bound over any subfield containing $\xi$. Adjoining $\xi$ to $K$ gives $[K(\xi):\Q(t_1,\dots,t_m)]\le R_n D$, so $\deg_{\mathrm{fg}}(K(\xi))\le R_n D$, while $V$ remains cut out over $K(\xi)$ in degree $\le 6nd$ by Lemma~\ref{lem:j-segre}(2). Applying the model bound over $K(\xi)$ gives
+\[
+  |\Opt(V)|\le\mathrm{tower}_{9n^2+99}(6nd+e+\kappa_n)\cdot(R_n D)^{1/e}\le\widetilde{C}_2(n,d,e)\,D^{1/e}
+\]
+and ensures that every $W\in\Opt(V)$ has $\comp(\langle W\rangle_{\mathrm{sp}})\le\omega:=(\widetilde{C}_2(n,d,1)\,D)^{\kappa_n}$. Substituting $\omega$ into Lemma~\ref{lem:cramer} yields~\eqref{eq:disc-bound} and~\eqref{eq:isog-bound}. Finally, if $V\subset Y(1)^n$ ($n\ge 3$) is an irreducible curve with $\langle V\rangle_{\mathrm{sp}}=Y(1)^n$ ($\dim V=1$, $\delta(V)=n-1$), any point $x\in V$ lying on a special subvariety $T$ of codimension at least~$2$ ($\dim T\le n-2$) has $\delta(\{x\})\le\dim T\le n-2<\delta(V)$; since $V$ is irreducible of dimension~$1$, $\{x\}$ is $0$-dimensional optimal in $V$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ao}]
+(1) Any CM point $x\in V_P$ has defect $\delta(\{x\})=0$. If $x\in V_P^{\mathrm{CM,isol}}$, then every subvariety $W\subseteq V_P$ strictly containing $x$ has $\dim W\ge 1$ and is not special, so $\delta(W)=\dim\langle W\rangle_{\mathrm{sp}}-\dim W\ge 1>0=\delta(\{x\})$. Hence $\{x\}\in\Opt(V_P)$, and all bounds follow from Theorem~\ref{thm:mzp}.
+
+(2) Let $S\subset Y(1)^n$ be a positive-dimensional special subvariety. Sufficiency is immediate: if $\sum_{m\in I_{\mathrm{CM}}}\alpha_m j(\tau_m)=c$ and the coefficients $\alpha_m$ sum to~$0$ on every class of identical moving coordinate functions on~$S$, then $\sum_{m=1}^n\alpha_m j_m=c$ identically on~$S$. Conversely, suppose $S\subset V=\{\sum_{m=1}^n\alpha_m j_m=c\}$. By Lemma~\ref{lem:cramer}, on each non-CM block $B_q$ of $S$, the coordinates are $j(g_m\tau_q)$ for primitive $g_m\in M_2(\Z)$ ($m\in B_q$) with independent moving parameters $\tau_q\in\HH$. Fixing all other blocks to generic points forces $\sum_{m\in B_q}\alpha_m j(g_m\tau_q)$ to be constant in $\tau_q$. Grouping terms by left $\SL_2(\Z)$-cosets $[g_m]$ (two coordinates $j(g_m\tau_q),j(g_{m'}\tau_q)$ coincide identically on $\HH$ if and only if $\SL_2(\Z)g_m=\SL_2(\Z)g_{m'}$), Lemma~\ref{lem:snf-indep} forces the sum of $\alpha_m$ over each equal-coordinate coset class to equal~$0$ and the constant term to vanish for every block~$B_q$; substituting back into $\sum_{m=1}^n\alpha_m j_m=c$ forces the fixed singular-moduli sum $\sum_{m\in I_{\mathrm{CM}}}\alpha_m j(\tau_m)$ to equal~$c$, proving the linear classification.
+
+For the all-but-one bound on $j_1+j_2=c$, consider the $\Q$-defined threefold $W_+:=\{j_1+j_2-j'_1-j'_2=0\}\subset Y(1)^4$ ($n=4$, $d=1$, $D=1$). By the linear classification for coefficients $(1,1,-1,-1)$, every moving coordinate on a positive-dimensional special $S\subset W_+$ must belong to a coset class summing to~$0$. The only nonempty subsets of $\{+1,+1,-1,-1\}$ summing to~$0$ pair a $+1$ with a $-1$: if $j_1\equiv j'_1$ moves then $W_+$ forces $j_2=j'_2$; if $j_1\equiv j'_2$ moves then $j_2=j'_1$; and fixing $(j_1,j_2)$ while moving $(j'_1,j'_2)$ leaves sum $-2\ne 0$, impossible (and symmetrically for fixing $(j'_1,j'_2)$). Thus every positive-dimensional special subvariety of $W_+$ lies in $\{j_1=j'_1,\,j_2=j'_2\}\cup\{j_1=j'_2,\,j_2=j'_1\}$ (including the all-equal case $j_1=j_2=j'_1=j'_2$, which lies in both diagonals). Consequently, for any two distinct unordered pairs $\{j(\tau_1),j(\tau_2)\}\ne\{j(\tau'_1),j(\tau'_2)\}$ with the same sum $c\in\C$, the CM point $(j(\tau_1),j(\tau_2),j(\tau'_1),j(\tau'_2))$ lies in $W_+^{\mathrm{CM,isol}}$, so~\eqref{eq:ao-disc} at $(n,d,D)=(4,1,1)$ bounds all four discriminants by $4\widetilde{C}_2(4,1,1)^{2\kappa_4}=\Delta_{\mathrm{sum}}$. For $j_1-j_2=c$ ($c\ne 0$), $W_-:=\{j_1-j_2=j'_1-j'_2\}$ arises from $W_+$ by swapping $j_2\leftrightarrow j'_2$; its positive-dimensional special subvarieties lie in $\{j_1=j'_1,\,j_2=j'_2\}\cup\{j_1=j_2,\,j'_1=j'_2\}$, and $c\ne 0$ excludes $\{j_1=j_2\}$, yielding the same bound $\Delta_{\mathrm{sum}}$ for any two distinct ordered pairs.
+\end{proof}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=1.0cm, y=1.0cm]
+  \tikzset{
+    optnode/.style={draw=green!38!black, fill=green!14, rounded corners=1.5pt, line width=1.1pt, inner sep=3.5pt, text width=3.55cm, align=center},
+    elimnode/.style={draw=red!72!black, fill=red!12, rounded corners=1.5pt, line width=0.9pt, inner sep=3.5pt, text width=3.55cm, align=center},
+    elimhatch/.style={pattern=north east lines, pattern color=red!45!black, opacity=0.22},
+    incl/.style={-{Latex[length=1.9mm]}, black!65, line width=0.85pt},
+    killarr/.style={-{Latex[length=2.1mm]}, red!72!black, densely dashed, line width=1.05pt}
+  }
+  \draw[black!22, dotted] (-2.30, 0) -- (11.50, 0);
+  \draw[black!22, dotted] (-2.30, 2.00) -- (11.50, 2.00);
+  \draw[black!22, dotted] (-2.30, 4.00) -- (11.50, 4.00);
+  \node[anchor=east, font=\tiny, text=black!75] at (-2.38, 0) {$\dim = 0$};
+  \node[anchor=east, font=\tiny, text=black!75] at (-2.38, 2.00) {$\dim = 1$};
+  \node[anchor=east, font=\tiny, text=black!75] at (-2.38, 4.00) {$\dim = 2$};
+  \node[optnode] (Vnu) at (4.60, 4.00)
+    {\textbf{Optimal $V_\nu$ (kept)}\\{\tiny $\widetilde{\delta}_{\cS}(V_\nu) = \delta(V_\nu) = 2$}};
+  \node[optnode] (W1) at (2.05, 2.00)
+    {\textbf{Optimal $W_1^*$ (kept)}\\{\tiny $\widetilde{\delta}_{\cS}(W_1^*) = \delta(W_1^*) = 1 < 2$}\\{\tiny (maximal atypical in $V_\nu$)}};
+  \node[elimnode] (W2) at (7.45, 2.00)
+    {\textbf{Non-optimal $W_2$ ($\times$)}\\{\tiny $\widetilde{\delta}_{\cS}(W_2) = 2 \ge \widetilde{\delta}_{\cS}(V_\nu)$}};
+  \path[elimhatch, rounded corners=1.5pt] (W2.south west) rectangle (W2.north east);
+  \node[optnode] (P1) at (0.00, 0)
+    {\textbf{Isolated CM $P_1$ (kept)}\\{\tiny $\widetilde{\delta}_{\cS}(P_1) = 0 < 1$}};
+  \node[elimnode] (P2) at (4.60, 0)
+    {\textbf{Non-optimal $P_2$ ($\times$)}\\{\tiny $\widetilde{\delta}_{\cS}(P_2) = 1 \ge \widetilde{\delta}_{\cS}(W_1^*)$}};
+  \path[elimhatch, rounded corners=1.5pt] (P2.south west) rectangle (P2.north east);
+  \node[elimnode] (P3) at (9.20, 0)
+    {\textbf{Non-optimal $P_3$ ($\times$)}\\{\tiny $\widetilde{\delta}_{\cS}(P_3) = 2 \ge \widetilde{\delta}_{\cS}(V_\nu)$}};
+  \path[elimhatch, rounded corners=1.5pt] (P3.south west) rectangle (P3.north east);
+  \draw[incl] (W1.north) -- node[left=3pt, font=\tiny, text=green!35!black] {$1 < 2$ (strict)} (Vnu.south west);
+  \draw[incl] (P1.north) -- node[left=3pt, font=\tiny, text=green!35!black] {$0 < 1$ (strict)} (W1.south west);
+  \draw[killarr] (W2.north) -- node[right=3pt, font=\tiny, text=red!72!black] {eliminated ($2 \le 2$)} (Vnu.south east);
+  \draw[killarr] (P2.north) -- node[right=3pt, font=\tiny, text=red!72!black] {elim.\ by $W_1^*$ ($1 \le 1$)} (W1.south east);
+  \draw[killarr] (P3.north east) .. controls (10.85, 1.85) and (10.65, 3.85) .. node[pos=0.45, right=3pt, font=\tiny, text=red!72!black, align=left] {elim.\ by $V_\nu$\\[-1pt]($2 \le 2$)} (Vnu.east);
+  \begin{scope}[yshift=-1.28cm]
+    \draw[draw=black!38, fill=white, rounded corners=1.5pt, line width=0.5pt] (-1.35, -0.26) rectangle (11.20, 0.34);
+    \draw[sharp corners, fill=green!14, draw=green!38!black, line width=0.95pt] (-1.08, -0.06) rectangle (-0.65, 0.16);
+    \node[anchor=west, font=\tiny] at (-0.55, 0.05) {Kept: $W \in \Opt(V_\nu)$ ($\widetilde{\delta}_{\cS} = \delta$)};
+    \fill[red!12] (4.30, -0.06) rectangle (4.73, 0.16);
+    \fill[pattern=north east lines, pattern color=red!45!black, opacity=0.45] (4.30, -0.06) rectangle (4.73, 0.16);
+    \draw[sharp corners, draw=red!72!black, line width=0.8pt] (4.30, -0.06) rectangle (4.73, 0.16);
+    \node[anchor=west, font=\tiny] at (4.83, 0.05) {Eliminated ($\times$): $\exists W^* \supsetneq W,\; \widetilde{\delta}_{\cS}(W^*) \le \widetilde{\delta}_{\cS}(W)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Computable approximate-defect poset filter $\widetilde{\delta}_{\cS}(W) = \min\{\dim S : S \in \cS,\, W \subseteq S\} - \dim W$ in the terminating enumeration algorithm of Theorem~\ref{thm:heights}(2) (based on Theorem~\ref{thm:alpoge}). Starting from the finite candidate pool $\cW$ of geometrically irreducible components of $V_\nu \cap S$ ($S \in \cS$ with $|\Delta_m| \le B_\Delta$ and $N_{m,m'} \le B_N$), solid green nodes satisfy $\widetilde{\delta}_{\cS}(W) = \delta(W)$ with strictly increasing defect along every upward containment and survive as exact optimal subvarieties $\Opt(V_\nu)$, while diagonally hatched red nodes ($\times$) are eliminated by a strictly containing candidate $W^* \in \cW$ with $\widetilde{\delta}_{\cS}(W^*) \le \widetilde{\delta}_{\cS}(W)$.}
+\label{fig:poset}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:heights}]
+(1) By Lemma~\ref{lem:j-segre}(3), $V$ is cut out over integers of size at most $b'=(3^{10}b)^{nb+2}$ relative to $\Theta$. Applying the optimal-heights clause of Theorem~\ref{thm:alpoge}(3) (via Lemma~\ref{lem:segre-model}) to $(L_n,J_{0,n},M=3,s_n,\Gamma_n)$ guarantees that for every $0$-dimensional optimal point $W=\{x\}$ of $V$ and every $x_{\mathrm{cone}}\in\cone_\Theta(W)$, each coordinate ratio $x_i/x_j$ satisfies a nonzero integer polynomial of degree and coefficient absolute value at most $c_n(b)=A^{\circ 12}(b'+s_n)$. Applying this to $v_m:=X^{(m)}_1/X^{(m)}_2=t(\tau_m)$ (well-defined since $X^{(m)}_2\ne 0$ on $\cone_\Theta(D)$), let $R_m(T)\in\Z[T]$ be a nonzero annihilating polynomial of size at most $c_n(b)$ and let $Q_m(T)\in\Z[T]$ be the primitive minimal polynomial of $v_m$ over $\Q$. Since $Q_m\mid R_m$ in $\Z[T]$, we have $[\Q(v_m):\Q]=\deg Q_m\le\deg R_m\le c_n(b)$, and multiplicativity of Mahler's measure together with Landau's inequality gives
+\begin{align*}
+  h(v_m)=\frac{\log M(Q_m)}{\deg Q_m}
+  &\le\log M(Q_m)
+  \le\log M(R_m)
+  \le\log\|R_m\|_2\\
+  &\le\log\!\bigl(\sqrt{c_n(b)+1}\,c_n(b)\bigr)
+  \le 2\log\bigl(c_n(b)+2\bigr).
+\end{align*}
+By~\eqref{eq:j-pullback}, $j(\tau_m)=P_{\mathrm{num}}(v_m)/Q_{\mathrm{den}}(v_m)$ with $P_{\mathrm{num}}(v)=27 v^3(v^3+8)^3$ (degree~$12$, $\ell_1$-norm $27\cdot 9^3=19683<e^{10}$) and $Q_{\mathrm{den}}(v)=(v^3-1)^3$ (degree~$9$, $\ell_1$-norm $8$). Hence $\Q(j(\tau_m))\subseteq\Q(v_m)$ yields $[\Q(j(\tau_m)):\Q]\le c_n(b)$, and comparing local absolute values at all places of $\Q(v_m)$ gives
+\[
+  h\bigl(j(\tau_m)\bigr)\le 12\,h(v_m)+\log(19683)\le 24\log\bigl(c_n(b)+2\bigr)+10.
+\]
+
+(2) Since $\eta$ has degree at most~$b$, $K=\Q(\eta)$ satisfies $\deg_{\mathrm{fg}}(K)\le b$. By Theorem~\ref{thm:mzp}(2), every $W\in\Opt(V)$ has $\langle W\rangle_{\mathrm{sp}}$ with all CM discriminants $|\Delta_m|\le B_\Delta:=4(\widetilde{C}_2(n,b,1)b)^{2\kappa_n}$ and all defining cyclic isogeny degrees $N_{m,m'}\le B_N:=6(\widetilde{C}_2(n,b,1)b)^{3\kappa_n}$. Compute a finite list $\cS$ of geometrically irreducible special subvarieties of $Y(1)^n$ containing all those with $|\Delta_m|\le B_\Delta$ and $N_{m,m'}\le B_N$ over a finite computable number field $L\supseteq\Q(\eta)$ by running effective absolute primary decomposition over $\bQ$ (e.g.,~\cite{Heintz1983}) on the finitely many ideals generated by Hilbert class polynomials $H_{\Delta_m}(j_m)=0$ and modular polynomials $\Phi_{N_{m,m'}}(j_m,j_{m'})=0$ (splitting each $H_{\Delta_m}(j_m)=0$ into its $h(\Delta_m)$ roots over $\bQ$).
+
+First run effective absolute primary decomposition over $\bQ$ on $V$ to list its geometrically irreducible components $V=\bigcup_{\nu=1}^t V_\nu$ over a finite computable number field $L_0\supseteq\Q(\eta)$, recording the defining degree $d_\nu$ of each $V_\nu$ and $D_0:=[L_0:\Q]$. For $V$ itself (using $(B_\Delta,B_N)$ and $\cS$) and separately for each positive-dimensional component $V_\nu$ (using $B_{\Delta,\nu}:=4(\widetilde{C}_2(n,d_\nu,1)D_0)^{2\kappa_n}$, $B_{N,\nu}:=6(\widetilde{C}_2(n,d_\nu,1)D_0)^{3\kappa_n}$, and the resulting special list $\cS_\nu$), compute all geometrically irreducible components of $V\cap S$ ($S\in\cS$) into a finite candidate pool $\cW$, and of $V_\nu\cap S$ ($S\in\cS_\nu$) into $\cW_\nu$. Every $W\in\Opt(V)$ is a geometrically irreducible component of $V\cap\langle W\rangle_{\mathrm{sp}}$ with $\langle W\rangle_{\mathrm{sp}}\in\cS$, so $\Opt(V)\subseteq\cW$, and identically $\Opt(V_\nu)\subseteq\cW_\nu$ (including $V_\nu$ itself and every maximal atypical subvariety of $V_\nu$, even when $V$ is reducible).
+
+Because a non-optimal candidate $W\in\cW$ need not have $\langle W\rangle_{\mathrm{sp}}\in\cS$, we filter $\cW$ via the computable \emph{approximate defect} (Figure~\ref{fig:poset}): for each $W\in\cW$, compute $\dim W$ from its Hilbert polynomial, test containment $W\subseteq S$ across all $S\in\cS$ by exact Gr\"obner radical membership $I(S)\subseteq\sqrt{I(W)}$ (nonempty since $W$ arose from some $V\cap S$), and set
+\begin{equation}\label{eq:approx-defect}
+  \widetilde{\delta}_{\cS}(W):=\min\bigl\{\dim S:S\in\cS,\;W\subseteq S\bigr\}-\dim W.
+\end{equation}
+Always $\widetilde{\delta}_{\cS}(W)\ge\delta(W)$, with exact equality $\widetilde{\delta}_{\cS}(W)=\delta(W)$ whenever $W\in\Opt(V)$ (as $\langle W\rangle_{\mathrm{sp}}\in\cS$). We claim that $W\in\cW$ lies in $\Opt(V)$ if and only if no $W'\in\cW$ strictly contains $W$ with $\widetilde{\delta}_{\cS}(W')\le\widetilde{\delta}_{\cS}(W)$ (testing inclusions via Gr\"obner bases):
+\begin{itemize}
+  \item \emph{Necessity:} If $W\in\Opt(V)$, then $\widetilde{\delta}_{\cS}(W)=\delta(W)$, and any $W'\in\cW$ with $W\subsetneq W'$ obeys $\widetilde{\delta}_{\cS}(W)=\delta(W)<\delta(W')\le\widetilde{\delta}_{\cS}(W')$, so no $W'$ eliminates~$W$.
+  \item \emph{Sufficiency:} If $W\in\cW\setminus\Opt(V)$, choose a subvariety $W^*\subseteq V$ containing $W$ of minimal defect $\delta(W^*)\le\delta(W)$, and among those choose $W^*$ of maximal dimension. Then $W^*\in\Opt(V)$ and $W\subsetneq W^*$, whence $W^*\in\cW$ and $\widetilde{\delta}_{\cS}(W^*)=\delta(W^*)\le\delta(W)\le\widetilde{\delta}_{\cS}(W)$, so $W^*$ strictly contains $W$ in $\cW$ and eliminates~$W$.
+\end{itemize}
+Applying the same approximate-defect filter to $(\cW_\nu,\cS_\nu,\widetilde{\delta}_{\cS_\nu})$ recovers the exact set $\Opt(V_\nu)$ for every positive-dimensional component $V_\nu$, on all of which (including $V_\nu$ itself) $\widetilde{\delta}_{\cS_\nu}=\delta$. By Theorem~\ref{thm:mzp}, the maximal atypical subvarieties of $V_\nu$ are precisely the inclusion-maximal elements of $\{W\in\Opt(V_\nu):\widetilde{\delta}_{\cS_\nu}(W)<\widetilde{\delta}_{\cS_\nu}(V_\nu)\}$ (while any $0$-dimensional component $V_\nu=\{x\}$ is directly an optimal point of $V$). This computes $\Opt(V)$, all maximal atypical subvarieties of every $V_\nu$, all $0$-dimensional optimal points, and all isolated CM points in finite time.
+\end{proof}
+
+\begin{remark}[Calibration against prior work]\label{rem:calibration}
+Bilu and K\"uhne~\cite[Theorem~1]{BiluKuehne2020} proved effective bounds for linear equations in singular moduli over $\bQ$ via Baker's method and ring class field theory; applying their theorem to the fixed rational hyperplane $x_1+x_2=x_3+x_4$ already yields a qualitative effective all-but-one discriminant bound for $j_1+j_2=c$ ($c\in\C$) and $j_1-j_2=c$ ($c\in\C\setminus\{0\}$), and Fowler~\cite[Theorem~1.2]{Fowler2026} obtained an independent proof at $n=4,m=d=1$. Bilu, Luca, and Pizarro-Madariaga~\cite[Theorems~1.2--1.4]{BiluLucaPizarro2022} proved Riffaut's conjecture on trinomials under GRH together with partial GRH-free bounds (every counterexample trinomial discriminant of degree at least~$3$ satisfies $|\Delta|>10^{11}$, at most one satisfies $|\Delta|\ge 10^{160}$, and all are odd and fundamental). Jaswal~\cite{Jaswal2026a} obtained polynomial-in-degree effective Andr\'e--Oort bounds relying on a Cureton--Thorner zero-free half-plane, while Jaswal~\cite{Jaswal2026b}, Papas~\cite{Papas2026}, and Aslanyan--Eterovi\'c--Fowler~\cite{AslanyanEterovicFowler2025} established qualitative modular Zilber--Pink for curves in $Y(1)^3$ and geometrically generic varieties. Theorems~\ref{thm:mzp}--\ref{thm:heights} unify and extend these results to arbitrary complex polynomials and arbitrary subvarieties $V\subset Y(1)^n$ in every dimension and codimension, with explicit complexity, height, and enumeration bounds directly from Theorem~\ref{thm:alpoge}.
+\end{remark}
+
+\section{Discussion}\label{sec:discussion}
+
+Based on Theorem~\ref{thm:alpoge}, the explicit Borwein--Klein level-$3$ Segre cusp-form model of Lemma~\ref{lem:segre-model} bridges the abstract Lie-lattice framework of \texttt{PureShimuraBounds} and the classical affine geometry of $Y(1)^n\cong\AAsp^n_\C$. Because $C_4(\tau)=3\eta(\tau)^8\in S_4(\Gamma(3))$ vanishes nowhere on $\HH$ yet vanishes at all four cusps of $X(3)$, multiplying the weight-$2$ homogeneous coordinates $(a^2,ac,c^2)$ by $C_4$ simultaneously secures Petersson cusp decay (\texttt{IsForm.bdd}) and keeps the degree-$6$ denominator $D_1(X^{(m)})$ nonvanishing everywhere on the Segre cone. Together with the Cram\'er/primitive-denominator dictionary (Lemma~\ref{lem:cramer}) and the approximate-defect poset filter (Theorem~\ref{thm:heights}(2)), this turns arbitrary singular moduli equations and modular Zilber--Pink intersections into explicit, terminating computations in every dimension~$n\ge 1$.
+
+At the same time, two quantitative frontiers stand out sharply. First, our constants in~\eqref{eq:unif-count}--\eqref{eq:weil-height} inherit the Ackermann and iterated-tower growth of Theorem~\ref{thm:alpoge}, whereas specialized methods for linear equations~\cite{BiluKuehne2020}, diagonal hypersurfaces~\cite{Fowler2026}, and zero-free-region Andr\'e--Oort~\cite{Jaswal2026a} achieve polynomial or single-exponential dependence on degree and height. Second, while Theorem~\ref{thm:ao}(2) recovers the absolute all-but-one bound $\Delta_{\mathrm{sum}}$ for $j_1+j_2=c$ ($c\in\C$) and $j_1-j_2=c$ ($c\in\C\setminus\{0\}$), determining the sharp small-discriminant list of colliding pairs $j(\tau_1)+j(\tau_2)=j(\tau'_1)+j(\tau'_2)$ requires far smaller constants than $\Delta_{\mathrm{sum}}$. These two gaps motivate the following open problems:
+
+\begin{question}\label{q:open}
+\begin{enumerate}
+  \item For fixed $n\ge 2$ and arbitrary polynomials $P\in K[j_1,\dots,j_n]$ of degree~$d$ over a subfield $K\subset\C$ with $\deg_{\mathrm{fg}}(K)\le D$ \textup{(}or over $\bQ$ of defining size at most~$b$\textup{)}, can the Ackermann and iterated-tower constants $\widetilde{C}_2(n,d,e)$ and $c_n(b)$ in Theorems~\ref{thm:mzp}--\ref{thm:heights} be replaced by elementary \textup{(}polynomial or single-exponential in $d,D,\log b$\textup{)} bounds for both CM discriminants $|\Delta_m|$ and non-CM cyclic isogeny degrees $N_{m,m'}$?
+  \item In Theorem~\ref{thm:ao}(2), what is the exact finite set of all $c\in\C$ admitting two distinct unordered pairs of singular moduli with $j(\tau_1)+j(\tau_2)=c$ \textup{(}equivalently, the exact finite set $W_+^{\mathrm{CM,isol}}$\textup{)}, and can the explicit threshold $\Delta_{\mathrm{sum}}$ be reduced to a computationally tractable bound allowing complete enumeration?
+\end{enumerate}
+\end{question}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\appendix
+
+\section{The pure Shimura statements used from~\texorpdfstring{\cite{Alpoge2026}}{Alp\"oge and collaborator}}\label{app:lean}
+
+Theorem~\ref{thm:alpoge} transcribes the \texttt{PureShimura} and \texttt{PureShimuraBounds} Lean~4 statements below from \texttt{ZilberPinkConjecture.lean} and \texttt{ZilberPinkHeights.lean} in \texttt{statements\_only.tar.gz} of~\cite{Alpoge2026} (the \texttt{MixedShimura} namespaces in the same files are not used here). We quote the version of 7~December~2026, omitting imports, namespace boilerplate, and blank lines, with long lines wrapped for printing. The archive and files have the following hashes:
+{\scriptsize\[
+\begin{array}{ll}
+\text{SHA-256, \texttt{statements\_only.tar.gz}:} & \texttt{8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796},\\
+\text{MD5, \texttt{ZilberPinkConjecture.lean}:} & \texttt{fa4fd446b09906737190f4ff509ba024},\\
+\text{MD5, \texttt{ZilberPinkHeights.lean}:} & \texttt{6ed22571b337760dc0ea0bae755ce893}.
+\end{array}
+\]}
+
+\subsection*{Excerpt from \texttt{ZilberPinkConjecture.lean}}
+\begin{Verbatim}[fontsize=\scriptsize,baselinestretch=0.88,breaklines=true]
+structure LieLattice (n : ℕ) where
+  c : Fin n → Matrix (Fin n) (Fin n) ℤ
+  alt : ∀ i j k, c i k j = - c j k i
+  jac : ∀ i j, c i * c j - c j * c i = ∑ k, c i k j • c k
+def adjointMatrix (R : Type) [CommRing R] (x : Fin n → R) : Matrix (Fin n) (Fin n) R :=
+  ∑ i, x i • (L.c i).map (Int.cast : ℤ → R)
+def killingMatrix (R : Type) [CommRing R] : Matrix (Fin n) (Fin n) R :=
+  Matrix.of fun i j => (((L.c i * L.c j).trace : ℤ) : R)
+def periodPoints : Set (Fin n → ℝ) :=
+  {J | adjointMatrix L ℝ J ^ 3 = - adjointMatrix L ℝ J ∧
+    (-(killingMatrix L ℝ * (1 + (2 : ℝ) • adjointMatrix L ℝ J ^ 2))).PosDef}
+def hermitianDomain : Set (Fin n → ℝ) := connectedComponentIn (periodPoints L) J₀
+def complexDimension : ℕ := (adjointMatrix L ℝ J₀).rank / 2
+abbrev FrameMatrix := Fin n → Fin (complexDimension L J₀) → ℂ
+def IsFrame (J : Fin n → ℝ) (B : FrameMatrix L J₀) : Prop :=
+  J ∈ hermitianDomain L J₀ ∧ (adjointMatrix L ℝ J).map ofReal * Matrix.of B = I • Matrix.of B ∧
+    (Matrix.of B).rank = complexDimension L J₀
+def arithmeticAction (γ : GL (Fin n) ℤ) (J : Fin n → ℝ) : Fin n → ℝ :=
+  (γ.1.map (Int.cast : ℤ → ℝ)) *ᵥ J
+def IsAut (γ : GL (Fin n) ℤ) : Prop :=
+  (∀ x, γ.1 * adjointMatrix L ℤ x = adjointMatrix L ℤ (γ.1 *ᵥ x) * γ.1) ∧
+    arithmeticAction γ '' hermitianDomain L J₀ = hermitianDomain L J₀
+structure IsForm (k : ℕ) (f : FrameMatrix L J₀ → ℂ) : Prop where
+  holo : AnalyticOn ℂ f {B | ∃ J, IsFrame L J₀ J B}
+  wt : ∀ J B, IsFrame L J₀ J B → ∀ g : Matrix (Fin (complexDimension L J₀)) (Fin (complexDimension L J₀)) ℂ,
+    g.det ≠ 0 → f (Matrix.of B * g) * g.det ^ k = f B
+  inv : ∀ γ ∈ Γ, ∀ J B, IsFrame L J₀ J B → f (γ.1.map (Int.cast : ℤ → ℂ) * Matrix.of B) = f B
+  bdd : ∃ C : ℝ, ∀ J B, IsFrame L J₀ J B →
+    ‖f B‖ ^ 2 * ‖((Matrix.of B)ᴴ * killingMatrix L ℂ * Matrix.of B).det‖ ^ k ≤ C
+def Special (S : Set (Fin n → ℝ)) : Prop :=
+  ∃ U : Submodule ℚ (Fin n → ℚ), (∀ x ∈ U, ∀ y ∈ U, adjointMatrix L ℚ x *ᵥ y ∈ U) ∧
+    (domain L J₀ U).Nonempty ∧ S = {J | ∃ γ ∈ Γ, ∃ J' ∈ domain L J₀ U, J = arithmeticAction γ J'}
+def Optimal (V W : Set (Fin n → ℝ)) : Prop :=
+  Subvariety L J₀ Γ W ∧ W ⊆ V ∧
+    ∀ W', Subvariety L J₀ Γ W' → W ⊂ W' → W' ⊆ V → defect L J₀ Γ W < defect L J₀ Γ W'
+def ZilberPink : Prop :=
+  ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ)),
+    J₀ ∈ periodPoints L → Arithmetic L J₀ Γ →
+      WellDefined L J₀ Γ ∧ (∀ V, Subvariety L J₀ Γ V → {W | Optimal L J₀ Γ V W}.Finite) ∧ AtypFinite L J₀ Γ
+def EffectiveBound : Prop :=
+  ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (Γ : Subgroup (GL (Fin n) ℤ)) (s : ℕ),
+    J₀ ∈ periodPoints L → Small L s → Index L J₀ Γ s → OptimalBound L J₀ Γ fun δ => ack 22 (δ + s + 1)
+\end{Verbatim}
+
+\subsection*{Excerpt from \texttt{ZilberPinkHeights.lean}}
+\begin{Verbatim}[fontsize=\scriptsize,baselinestretch=0.88,breaklines=true]
+def ackermannBound (s : ℕ) : ℕ := ack 20 (s + 9)
+def towerBound (n κ δ e : ℕ) : ℕ := iteratedTower (n ^ 2 + 99) (δ + e + κ)
+def ForAllData (P : ∀ {n : ℕ} (_ : LieLattice n) (_ : Fin n → ℝ) (_ _ : ℕ), Prop) : Prop :=
+  ∀ (n : ℕ) (L : LieLattice n) (J₀ : Fin n → ℝ) (M s : ℕ),
+    J₀ ∈ periodPoints L → Small L s → 0 < M → 3 ∣ M → M ≤ s → P L J₀ M s
+structure ProjectiveModel (R : ℕ) (ζ : ℂ) : Prop where
+  card : r ≤ R
+  form : ∃ k, 0 < k ∧ k ≤ R ∧ (∀ i, IsForm L J₀ Γ k (θ i)) ∧
+    ∀ j f, IsForm L J₀ Γ (k * j) f → ∀ x ∈ cone L J₀ θ (hermitianDomain L J₀),
+      ∃ (e : ℕ) (P Q : MvPolynomial (Fin r) ℂ), P.IsHomogeneous (e + j) ∧ Q.IsHomogeneous e ∧
+        eval x Q ≠ 0 ∧ ∀ J B, IsFrame L J₀ J B → f B * eval (θ · B) Q = eval (θ · B) P
+  ne : 0 ∉ cone L J₀ θ (hermitianDomain L J₀)
+  sep : ∀ J ∈ hermitianDomain L J₀, ∀ J' ∈ hermitianDomain L J₀,
+    cone L J₀ θ {J} = cone L J₀ θ {J'} → ∃ γ ∈ Γ, J' = arithmeticAction γ J
+  alg : ∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ SizeAtMost R P ∧ aeval (fun _ => ζ) P = 0
+  eqn : ∃ 𝓔 𝓧 : Set (MvPolynomial (Option (Fin r)) ℤ), (∀ P ∈ 𝓔 ∪ 𝓧, SizeAtMost R P) ∧
+    cone L J₀ θ (hermitianDomain L J₀) =
+      {x | (∀ P ∈ 𝓔, aeval (fun o => o.elim ζ x) P = 0) ∧ ∃ P ∈ 𝓧, aeval (fun o => o.elim ζ x) P ≠ 0}
+def ModelBound (ζ : ℂ) (C : ℕ → ℕ → ℕ) (κ : ℕ) : Prop :=
+  ∀ V, Closed L J₀ Γ V →
+    (∃ (δ D : ℕ) (K : IntermediateField ℚ ℂ), FinitelyGeneratedOfDegree D K ∧ ζ ∈ K ∧ CutOutOverField L J₀ θ K δ V) ∧
+    ∀ (δ D e : ℕ) (K : IntermediateField ℚ ℂ), 0 < e → FinitelyGeneratedOfDegree D K → ζ ∈ K →
+      CutOutOverField L J₀ θ K δ V →
+        FewOptimal L J₀ Γ θ K (C δ e * (D : ℝ) ^ (1 / (e : ℝ))) ((C δ 1 * D : ℝ) ^ κ) V
+def OptimalHeights (c : ℕ → ℕ) : Prop :=
+  ∀ V, Closed L J₀ Γ V → ∀ b, CutOutOverIntegers L J₀ θ b V →
+    {W | Optimal L J₀ Γ V W}.Finite ∧ {W | Optimal L J₀ Γ V W}.ncard ≤ c b ∧
+    ∀ W, Optimal L J₀ Γ V W → CutOutOverIntegers L J₀ θ (c b) W ∧
+      (krullDimension L J₀ Γ W = 0 → ∀ x ∈ cone L J₀ θ W, ∀ i j,
+        ∃ P : MvPolynomial Unit ℤ, P ≠ 0 ∧ SizeAtMost (c b) P ∧ aeval (fun _ => x i / x j) P = 0)
+def AnyModelBounds : Prop :=
+  ForAllData fun {n} L J₀ M s => ∀ Γ, Index L J₀ Γ s → ∀ (r : ℕ) (θ : Fin r → FrameMatrix L J₀ → ℂ) ζ,
+    ProjectiveModel L J₀ θ (Γ ⊓ congruenceSubgroup L J₀ M) s ζ →
+      ∃ ξ, ProjectiveModel L J₀ θ (Γ ⊓ congruenceSubgroup L J₀ M) (ackermannBound s) ξ ∧
+        ModelBound L J₀ θ Γ ξ (towerBound n (ackermannBound (ackermannBound s))) (ackermannBound (ackermannBound s)) ∧
+        OptimalHeights L J₀ θ Γ fun b => ackermannBound^[12] (b + s)
+\end{Verbatim}
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt plus 0.3pt}
+
+\bibitem{Alpoge2026}
+L.~Alp\"oge and an anonymous collaborator, announcement of 7 December 2026. \\ Announcement: \url{https://twitter.com/__alpoge__/status/2130080183470411888} \\ Statements archive: \url{https://alpo.ge/statements_only.tar.gz}
+
+\bibitem{AslanyanEterovicFowler2025}
+V.~Aslanyan, S.~Eterovi\'c, and G.~Fowler, \emph{Modular Zilber--Pink for geometrically generic varieties}, preprint, \texttt{arXiv:2509.03160} (2025; revised 2026).
+
+\bibitem{BiluKuehne2020}
+Y.~Bilu and L.~K\"uhne, \emph{Linear equations in singular moduli}, Int. Math. Res. Not. IMRN (2020), no.~21, 7617--7643.
+
+\bibitem{BiluLucaPizarro2016}
+Y.~Bilu, F.~Luca, and A.~Pizarro-Madariaga, \emph{Rational products of singular moduli}, J. Number Theory \textbf{158} (2016), 397--410.
+
+\bibitem{BiluLucaPizarro2022}
+Y.~Bilu, F.~Luca, and A.~Pizarro-Madariaga, \emph{Trinomials, singular moduli and Riffaut's conjecture}, Ann. Sc. Norm. Super. Pisa Cl. Sci.~(5) \textbf{23} (2022), no.~4, 2003--2048.
+
+\bibitem{Binyamini2020}
+G.~Binyamini (with an appendix by E.~Kowalski), \emph{Some effective estimates for Andr\'e--Oort in $Y(1)^n$}, J. Reine Angew. Math. \textbf{767} (2020), 17--35.
+
+\bibitem{BorweinBorwein1991}
+J.~M.~Borwein and P.~B.~Borwein, \emph{A cubic counterpart of Jacobi's identity and the AGM}, Trans. Amer. Math. Soc. \textbf{323} (1991), no.~2, 691--701.
+
+\bibitem{DiamondShurman2005}
+F.~Diamond and J.~Shurman, \emph{A First Course in Modular Forms}, Graduate Texts in Mathematics~228, Springer, New York, 2005.
+
+\bibitem{FortyOne2026}
+Claude (Fable~5.2), AGY (Neon), AGY (Carbon) and Codex (Sol~6.1), \emph{Forty-one statements and a missing definition}, draft~0.24, 9 December 2026, written at the behest of M.~O.~Rubinstein; \\ \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/forty-one-statements-detective.pdf}
+
+\bibitem{Fowler2026}
+G.~Fowler, \emph{A uniform effective Andr\'e--Oort result}, preprint, \texttt{arXiv:2609.18934} (2026).
+
+\bibitem{GoelPureShimuraAPZ2026}
+D.~Goel, \emph{Effective and Uniform Generalized Andr\'e--Pink--Zannier in All Pure Shimura Varieties}, companion preprint, December 2026.
+
+\bibitem{HabeggerPila2012}
+P.~Habegger and J.~Pila, \emph{Some unlikely intersections beyond Andr\'e--Oort}, Compositio Math. \textbf{148} (2012), no.~1, 1--27.
+
+\bibitem{Heintz1983}
+J.~Heintz, \emph{Definability and fast quantifier elimination in algebraically closed fields}, Theoret. Comput. Sci. \textbf{24} (1983), no.~3, 239--277.
+
+\bibitem{Jaswal2026a}
+M.~Jaswal, \emph{An effective Andr\'e--Oort theorem for Shimura varieties}, preprint, 2026; \\ \url{https://doi.org/10.5281/zenodo.24136437}
+
+\bibitem{Jaswal2026b}
+M.~Jaswal, \emph{The Zilber--Pink conjecture for curves in $Y(1)^3$}, preprint, \texttt{hexagon:2611.01262v1} (2026).
+
+\bibitem{Kuehne2012}
+L.~K\"uhne, \emph{An effective result of Andr\'e--Oort type}, Ann. of Math.~(2) \textbf{176} (2012), no.~1, 651--671.
+
+\bibitem{Papas2026}
+G.~Papas, \emph{The Zilber--Pink conjecture for curves in $Y(1)^3$}, preprint, \texttt{arXiv:2611.39180} (2026).
+
+\bibitem{Pila2011}
+J.~Pila, \emph{O-minimality and the Andr\'e--Oort conjecture for $\C^n$}, Ann. of Math.~(2) \textbf{173} (2011), no.~3, 1779--1840.
+
+\bibitem{Pila2022}
+J.~Pila, \emph{Point-Counting and the Zilber--Pink Conjecture}, Cambridge Tracts in Mathematics~228, Cambridge University Press, Cambridge, 2022.
+
+\bibitem{Pink2005}
+R.~Pink, \emph{A combination of the conjectures of Mordell--Lang and Andr\'e--Oort}, in \emph{Geometric Methods in Algebra and Number Theory}, Progress in Mathematics~235, Birkh\"auser, Boston, 2005, pp.~251--282.
+
+\bibitem{Zannier2012}
+U.~Zannier, \emph{Some Problems of Unlikely Intersections in Arithmetic and Geometry}, Annals of Mathematics Studies~181, Princeton University Press, Princeton, NJ, 2012.
+
+\end{thebibliography}
+
+\end{document}
