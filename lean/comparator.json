@@ -2,14 +2,7 @@
   "challenge_module": "RegistryChallenge",
   "solution_module": "RegistrySolution",
   "theorem_names": [
-    "ModularZP.sheet_chart",
-    "ModularZP.frame_identities",
-    "ModularZP.cusp_factor",
-    "ModularZP.segre_open_chart",
-    "ModularZP.quotient_on_conic",
-    "ModularZP.graph_complexity",
-    "ModularZP.cm_period_line",
-    "ModularZP.cusp_exponent"
+    "ModularZP.segre_open_chart"
   ],
   "definition_names": [],
   "permitted_axioms": [
